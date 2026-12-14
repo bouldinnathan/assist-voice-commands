@@ -1,18 +1,18 @@
 # Assist Voice Commands
 
-Add 90 ready-to-use English voice requests to Home Assistant Assist, then add your own from the integration page. The catalog below also includes 40 built-in requests, for 130 requests with three examples each.
+Add 101 ready-to-use English voice requests to Home Assistant Assist, then add your own from the integration page. The catalog below also includes 40 built-in requests, for 141 requests with three examples each.
 
 ## Install the integration
 
 ### Install from a ZIP
 
-Extract `assist-voice-commands-1.0.0.zip` into the Home Assistant configuration folder, the folder containing `configuration.yaml`. The archive puts the integration in `custom_components/assist_voice_commands`. In the Home Assistant terminal, run this command from the directory containing the ZIP.
+Extract `assist-voice-commands-1.1.0.zip` into the Home Assistant configuration folder, the folder containing `configuration.yaml`. The archive puts the integration in `custom_components/assist_voice_commands`. In the Home Assistant terminal, run this command from the directory containing the ZIP.
 
 ```bash
-unzip assist-voice-commands-1.0.0.zip -d /config
+unzip assist-voice-commands-1.1.0.zip -d /config
 ```
 
-Restart Home Assistant. Open **Settings → Devices & services → Add integration**, search for **Assist Voice Commands**, and select your weather, calendar, and shopping list entities. All of those selections can also be set later using **Reconfigure**. The integration uses the standard Home Assistant Assist pipeline. [Custom integration installation](https://www.home-assistant.io/integrations/marketplace/)
+Restart Home Assistant. Open **Settings → Devices & services → Add integration**, search for **Assist Voice Commands**, and select the entities you want to use. You can change these later using **Reconfigure**. The integration uses the standard Home Assistant Assist pipeline. [Custom integration installation](https://www.home-assistant.io/integrations/marketplace/)
 
 ### Install from Home Assistant Marketplace
 
@@ -32,6 +32,13 @@ Open **Settings → Devices & services → Assist Voice Commands**.
 
 Open English Assist and type a phrase to test it. Spelling, dictionary, Wikipedia, named sensor, and room phrases with an arbitrary word or name work with typed Assist or a general speech-to-text engine such as Whisper.
 
+## Spelling, timers, and to-do lists
+
+- **Spelling.** Try “How do you spell accommodate?” or “Use the NATO alphabet to spell coffee.” Assist spells the word it heard, so you can type the word to check a homophone or an unusual name. [Speech-to-text options](https://www.home-assistant.io/voice_control/voice_remote_local_assistant/)
+- **Voice timers.** On a timer-capable voice satellite, try “Set a timer for five minutes” or “Set a ten-minute timer called pasta.” You can ask for the remaining time, pause, resume, or cancel using the built-in Home Assistant commands. If your assistant has an AI conversation agent, turn on **Prefer handling commands locally** to give the built-in commands first chance to run. [Built-in voice timers](https://www.home-assistant.io/voice_control/builtin_sentences/#timers) · [Assist setup](https://www.home-assistant.io/voice_control/)
+- **Home timer helper.** To start a countdown from typed Assist or a device without voice timers, create a **Timer** helper in **Settings → Devices & services → Helpers**, then select it as **Home timer helper** under **Assist Voice Commands → Reconfigure**. Say “Start a home timer for five minutes.” You can check, pause, resume, or cancel that helper by saying “home timer.” Its completion can trigger a Home Assistant automation. [Timer helpers](https://www.home-assistant.io/integrations/timer/)
+- **To-do lists.** Select an existing list as **Default to-do list** under **Assist Voice Commands → Reconfigure**. Say “Add buy batteries to my to-do list,” “Read my task list,” or “Check off buy batteries on my to-do list.” The selected list must support additions and edits for those requests. Create a **Local To-do** list if you need one. [To-do list services](https://www.home-assistant.io/integrations/todo/) · [Local To-do](https://www.home-assistant.io/integrations/local_todo/)
+
 ## Install the original YAML package
 
 If you already installed an earlier version, update the same package file and carry over your weather, calendar, and shopping entity IDs. Check the configuration and reload **Automations** under **Developer tools → YAML**. Use the steps below for a first install. [Reload automations](https://www.home-assistant.io/actions/automation.reload)
@@ -44,7 +51,7 @@ If you already installed an earlier version, update the same package file and ca
      packages: !include_dir_named packages
    ```
 
-3. Update `calendar_entity: calendar.home` in the package to the calendar you want Assist to read. The package uses `weather.forecast_home` when available, otherwise the first available weather entity. In a home with multiple weather providers, set `weather_entity` at the top of the package to the exact entity ID you want. If your shopping list uses a different entity, update `shopping_entity: todo.shopping_list`. Entity IDs are visible under **Developer tools → States**.
+3. Update `calendar_entity: calendar.home` in the package to the calendar you want Assist to read. The package uses `weather.forecast_home` when available, otherwise the first available weather entity. In a home with multiple weather providers, set `weather_entity` at the top of the package to the exact entity ID you want. If your shopping list uses a different entity, update `shopping_entity: todo.shopping_list`. Set `todo_entity` for to-do commands and `timer_entity` for home timer commands. Entity IDs are visible under **Developer tools → States**.
 4. Run **Developer tools → YAML → Check configuration**, then restart Home Assistant. Open English Assist and type “what time is sunset”, “define resilient”, or “what's on my calendar tomorrow” to try it. [Home Assistant developer tools](https://www.home-assistant.io/docs/tools/dev-tools/)
 
 ### Updating through HA-MCP
@@ -290,3 +297,19 @@ For an existing package installation, use the community HA-MCP project's file or
 | 128 | Find monitored sensors that stopped reporting | `which monitored sensors are unavailable`<br>`are any monitored sensors offline`<br>`check for unavailable sensors` |
 | 129 | Read a monitored sensor by name | `read the sensor named Basement Humidity`<br>`tell me the reading from Basement Humidity`<br>`what does the sensor named Basement Humidity report` |
 | 130 | Read humidity sensors assigned to a room | `what is the humidity in living room`<br>`how humid is it in living room`<br>`read the humidity sensors in living room` |
+
+## To-do lists and home timer helpers
+
+| # | Request | Three ways to ask |
+| ---: | --- | --- |
+| 131 | Add a task | `add buy batteries to my to do list`<br>`put buy batteries on my task list`<br>`add a task called buy batteries` |
+| 132 | Read open tasks | `what is on my to do list`<br>`read my task list`<br>`what tasks are still open` |
+| 133 | Count open tasks | `how many tasks are on my to do list`<br>`count my open tasks`<br>`how many tasks do I have left` |
+| 134 | Check off a task | `check off buy batteries on my to do list`<br>`complete the task buy batteries`<br>`mark buy batteries done on my task list` |
+| 135 | Start a home timer in minutes | `start a home timer for five minutes`<br>`set a home timer for ten minutes`<br>`home timer for one minute` |
+| 136 | Start a home timer in seconds | `start a home timer for thirty seconds`<br>`set a home timer for ten seconds`<br>`home timer for one second` |
+| 137 | Start a home timer in hours | `start a home timer for two hours`<br>`set a home timer for one hour`<br>`home timer for three hours` |
+| 138 | Check the home timer | `how much time is left on my home timer`<br>`what is the status of my home timer`<br>`home timer status` |
+| 139 | Pause the home timer | `pause my home timer`<br>`pause the home timer`<br>`pause home timer` |
+| 140 | Resume the home timer | `resume my home timer`<br>`resume the home timer`<br>`continue my home timer` |
+| 141 | Cancel the home timer | `cancel my home timer`<br>`cancel the home timer`<br>`stop my home timer` |

@@ -21,7 +21,7 @@ from homeassistant.helpers.selector import (
     TextSelector,
 )
 
-from .catalog import SLOT_PATTERN, Catalog, async_load_catalog
+from .catalog import SENTENCE_SLOT_PATTERN, SLOT_PATTERN, Catalog, async_load_catalog
 from .const import DOMAIN, SETTINGS, SUBENTRY_ALIAS, SUBENTRY_COMMAND, TITLE
 
 SETTINGS_SCHEMA = probatio.Schema(
@@ -179,22 +179,29 @@ class VoiceRequestFlow(ConfigSubentryFlow):
         existing: ConfigSubentry | None,
     ) -> str | None:
         """Prevent duplicate phrases and require the preset's wildcard slots."""
-        try:
-            TRIGGER_SCHEMA({"platform": "conversation", "command": phrases})
-        except probatio.Invalid:
-            return "invalid_phrase"
-
-        expected_slots = (
-            catalog.presets[user_input["preset"]].slots
+        preset = (
+            catalog.presets[user_input["preset"]]
             if self.handler[1] == SUBENTRY_ALIAS
-            else set()
+            else None
         )
+        expected_slots = set(preset.slots) if preset else set()
         if any(
             set(SLOT_PATTERN.findall(phrase)) != expected_slots
             or any(char in SLOT_PATTERN.sub("", phrase) for char in "[]{}()|<>;")
             for phrase in phrases
         ):
             return "wrong_slots" if expected_slots else "invalid_phrase"
+        try:
+            TRIGGER_SCHEMA(
+                {
+                    "platform": "conversation",
+                    "command": [preset.expand_alias(phrase) for phrase in phrases]
+                    if preset
+                    else phrases,
+                }
+            )
+        except probatio.Invalid:
+            return "invalid_phrase"
 
         used = {
             _phrase_key(phrase)
@@ -217,4 +224,5 @@ class VoiceRequestFlow(ConfigSubentryFlow):
 
 def _phrase_key(text: str) -> str:
     """Normalize phrase matching for duplicate detection."""
+    text = SENTENCE_SLOT_PATTERN.sub(r"{\1}", text)
     return normalize_text(remove_punctuation(text)).casefold()

@@ -815,9 +815,15 @@ automation:
         trigger: conversation
         alias: "Spell a word or name"
         command:
-          - "spell {word}"
+          - "spell out {word} for me"
+          - "spell {word} for me"
+          - "spell out {word}"
           - "how do you spell {word}"
           - "what is the spelling of {word}"
+          - "can you spell {word}"
+          - "how is {word} spelled"
+          - "can you tell me how to spell {word}"
+          - "spell {word}"
       - id: nato
         trigger: conversation
         alias: "Spell using the NATO alphabet"
@@ -1134,11 +1140,13 @@ automation:
           {% endif %}
 
   - id: assist_voice_shopping
-    alias: "Assist voice commands · Shopping list"
-    mode: parallel
+    alias: "Assist voice commands · Shopping and to-do lists"
+    mode: queued
     variables:
       # Replace if you use a different shopping list entity.
       shopping_entity: todo.shopping_list
+      # Select a regular list in Reconfigure, or enter its entity ID here for YAML installs.
+      todo_entity: ""
     triggers:
       - id: read
         trigger: conversation
@@ -1154,25 +1162,119 @@ automation:
           - "how many items are on my shopping list"
           - "count my shopping list items"
           - "how many items do I still need to buy"
+      - id: task_add
+        trigger: conversation
+        alias: "Add a task to the to-do list"
+        command:
+          - "add {item} to my (to do|to-do|todo) list"
+          - "put {item} on my task list"
+          - "add a task called {item}"
+      - id: task_read
+        trigger: conversation
+        alias: "Read the to-do list"
+        command:
+          - "(what is|what's) on my (to do|to-do|todo) list"
+          - "read my task list"
+          - "what tasks are still open"
+      - id: task_count
+        trigger: conversation
+        alias: "Count the open tasks on the to-do list"
+        command:
+          - "how many tasks are on my (to do|to-do|todo) list"
+          - "count my open tasks"
+          - "how many tasks do I have left"
+      - id: task_complete
+        trigger: conversation
+        alias: "Check off a to-do task"
+        command:
+          - "check off {item} on my (to do|to-do|todo) list"
+          - "complete the task {item}"
+          - "mark {item} done on my task list"
     actions:
-      - if: "{{ not has_value(shopping_entity) }}"
+      - variables:
+          task_request: "{{ trigger.id.startswith('task_') }}"
+          list_entity: "{{ todo_entity if task_request else shopping_entity }}"
+      - if: "{{ not list_entity or not has_value(list_entity) }}"
         then:
-          - set_conversation_response: "I can't read {{ shopping_entity }}. Check the shopping list entity ID in the voice commands package."
-          - stop: "Shopping list unavailable"
+          - set_conversation_response: >-
+              {% if task_request %}
+                Choose an available to-do list in Assist Voice Commands settings.
+              {% else %}
+                I can't read {{ shopping_entity }}. Check the shopping list entity ID in the voice commands settings.
+              {% endif %}
+          - stop: "List unavailable"
+      - variables:
+          # Home Assistant's to-do features: create item = 1, update item = 4.
+          features: "{{ state_attr(list_entity, 'supported_features') | int(0) }}"
+      - if: "{{ trigger.id == 'task_add' }}"
+        then:
+          - if: "{{ not (features | bitwise_and(1)) }}"
+            then:
+              - set_conversation_response: "This to-do list does not support adding tasks."
+              - stop: "Adding tasks is unavailable"
+          - action: todo.add_item
+            target:
+              entity_id: "{{ list_entity }}"
+            data:
+              item: "{{ trigger.slots.item }}"
+          - set_conversation_response: "I added {{ trigger.slots.item }} to your to-do list."
+          - stop: "Task added"
       - action: todo.get_items
         target:
-          entity_id: "{{ shopping_entity }}"
+          entity_id: "{{ list_entity }}"
         data:
           status: needs_action
-        response_variable: shopping_response
+        response_variable: list_response
         continue_on_error: true
+      - variables:
+          list_data: "{{ (list_response | default({})).get(list_entity) }}"
+      - if: "{{ list_data is none }}"
+        then:
+          - set_conversation_response: "I couldn't retrieve your {{ 'to-do' if task_request else 'shopping' }} list."
+          - stop: "List read failed"
+      - variables:
+          items: "{{ list_data.get('items', []) }}"
+      - if: "{{ trigger.id == 'task_complete' }}"
+        then:
+          - if: "{{ not (features | bitwise_and(4)) }}"
+            then:
+              - set_conversation_response: "This to-do list does not support checking off tasks."
+              - stop: "Checking off tasks is unavailable"
+          - variables:
+              matches: >-
+                {% set matches = namespace(items=[]) %}
+                {% for item in items if item.summary | trim | lower == trigger.slots.item | trim | lower %}
+                  {% set matches.items = matches.items + [item] %}
+                {% endfor %}
+                {{ matches.items }}
+          - if: "{{ matches | length != 1 or not matches[0].get('uid') }}"
+            then:
+              - set_conversation_response: >-
+                  {% if matches | length > 1 %}
+                    More than one open task is named {{ trigger.slots.item }}.
+                  {% else %}
+                    I couldn't identify an open task named {{ trigger.slots.item }}.
+                  {% endif %}
+              - stop: "No unique task matched"
+          - action: todo.update_item
+            target:
+              entity_id: "{{ list_entity }}"
+            data:
+              item: "{{ matches[0].uid }}"
+              status: completed
+          - set_conversation_response: "I checked off {{ matches[0].summary }}."
+          - stop: "Task completed"
       - set_conversation_response: >-
-          {% set payload = (shopping_response | default({})).get(shopping_entity) %}
-          {% if payload is none %}
-            I couldn't retrieve your shopping list.
+          {% set count = items | length %}
+          {% if task_request %}
+            {% if not count %}
+              Your to-do list has no open tasks.
+            {% elif trigger.id == 'task_count' %}
+              You have {{ count }} open {{ 'task' if count == 1 else 'tasks' }}.
+            {% else %}
+              Open tasks. {{ items[:10] | map(attribute='summary') | join(', ') }}{{ ', and ' ~ (count - 10) ~ ' more' if count > 10 else '' }}.
+            {% endif %}
           {% else %}
-            {% set items = payload.get('items', []) %}
-            {% set count = items | length %}
             {% if not count %}
               Your shopping list has no unchecked items.
             {% elif trigger.id == 'count' %}
@@ -1181,6 +1283,121 @@ automation:
               Still to buy, {{ items[:10] | map(attribute='summary') | join(', ') }}{{ ', and ' ~ (count - 10) ~ ' more' if count > 10 else '' }}.
             {% endif %}
           {% endif %}
+
+  - id: assist_voice_home_timer
+    alias: "Assist voice commands · Home timer helper"
+    mode: queued
+    variables:
+      # A Home Assistant Timer helper used by phrases that say "home timer".
+      timer_entity: ""
+    triggers:
+      - id: start_minutes
+        trigger: conversation
+        alias: "Start a home timer in minutes"
+        command:
+          - "start a home timer for {1..1440:minutes} minute[s]"
+          - "set a home timer for {1..1440:minutes} minute[s]"
+          - "home timer for {1..1440:minutes} minute[s]"
+      - id: start_seconds
+        trigger: conversation
+        alias: "Start a home timer in seconds"
+        command:
+          - "start a home timer for {1..3600:seconds} second[s]"
+          - "set a home timer for {1..3600:seconds} second[s]"
+          - "home timer for {1..3600:seconds} second[s]"
+      - id: start_hours
+        trigger: conversation
+        alias: "Start a home timer in hours"
+        command:
+          - "start a home timer for {1..24:hours} hour[s]"
+          - "set a home timer for {1..24:hours} hour[s]"
+          - "home timer for {1..24:hours} hour[s]"
+      - id: status
+        trigger: conversation
+        alias: "Check the home timer"
+        command:
+          - "how much time is left on my home timer"
+          - "what is the status of my home timer"
+          - "home timer status"
+      - id: pause
+        trigger: conversation
+        alias: "Pause the home timer"
+        command:
+          - "pause my home timer"
+          - "pause the home timer"
+          - "pause home timer"
+      - id: resume
+        trigger: conversation
+        alias: "Resume the home timer"
+        command:
+          - "resume my home timer"
+          - "resume the home timer"
+          - "continue my home timer"
+      - id: cancel
+        trigger: conversation
+        alias: "Cancel the home timer"
+        command:
+          - "cancel my home timer"
+          - "cancel the home timer"
+          - "stop my home timer"
+    actions:
+      - if: "{{ not timer_entity or not has_value(timer_entity) }}"
+        then:
+          - set_conversation_response: "Choose an available Timer helper in Assist Voice Commands settings."
+          - stop: "Home timer unavailable"
+      - variables:
+          timer_state: "{{ states(timer_entity) }}"
+          request: "{{ trigger.id }}"
+      - choose:
+          - conditions: "{{ request.startswith('start_') }}"
+            sequence:
+              - variables:
+                  unit: "{{ request.split('_')[1] }}"
+                  amount: "{{ trigger.slots[unit] | int }}"
+                  duration: "{{ amount * {'hours': 3600, 'minutes': 60, 'seconds': 1}[unit] }}"
+              - action: timer.start
+                target:
+                  entity_id: "{{ timer_entity }}"
+                data:
+                  duration: "{{ duration }}"
+              - set_conversation_response: "Home timer started for {{ amount }} {{ unit[:-1] if amount == 1 else unit }}."
+          - conditions: "{{ timer_state == 'idle' }}"
+            sequence:
+              - set_conversation_response: "The home timer is idle."
+          - conditions: "{{ request == 'cancel' }}"
+            sequence:
+              - action: timer.cancel
+                target:
+                  entity_id: "{{ timer_entity }}"
+              - set_conversation_response: "I canceled the home timer."
+          - conditions: "{{ request == 'pause' and timer_state == 'active' }}"
+            sequence:
+              - action: timer.pause
+                target:
+                  entity_id: "{{ timer_entity }}"
+              - set_conversation_response: "I paused the home timer."
+          - conditions: "{{ request == 'resume' and timer_state == 'paused' }}"
+            sequence:
+              - action: timer.start
+                target:
+                  entity_id: "{{ timer_entity }}"
+              - set_conversation_response: "I resumed the home timer."
+        default:
+          - set_conversation_response: >-
+              {% set remaining = as_timedelta(state_attr(timer_entity, 'remaining') or '') %}
+              {% set ends = as_timestamp(state_attr(timer_entity, 'finishes_at'), none) %}
+              {% set seconds = (ends - as_timestamp(now())) if ends is not none and timer_state == 'active'
+                   else remaining.total_seconds() if remaining is not none else none %}
+              {% if seconds is none %}
+                The home timer is {{ 'running' if timer_state == 'active' else timer_state }}.
+              {% else %}
+                {% set rounded = [0, seconds | round(0, 'ceil') | int] | max %}
+                {% set hours, minutes, remainder = rounded // 3600, rounded // 60 % 60, rounded % 60 %}
+                {% set parts = [hours ~ (' hour' if hours == 1 else ' hours') if hours else '',
+                    minutes ~ (' minute' if minutes == 1 else ' minutes') if minutes else '',
+                    remainder ~ (' second' if remainder == 1 else ' seconds') if remainder or not (hours or minutes) else ''] %}
+                The home timer is {{ 'running' if timer_state == 'active' else timer_state }} with {{ parts | select | join(', ') }} left.
+              {% endif %}
 
   - id: assist_voice_home_sensors
     alias: "Assist voice commands · Home sensors"

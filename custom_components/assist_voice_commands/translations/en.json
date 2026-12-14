@@ -9,11 +9,15 @@
           "weather_entity": "Weather",
           "calendar_entity": "Calendar",
           "shopping_entity": "Shopping list",
+          "todo_entity": "Default to-do list",
+          "timer_entity": "Home timer helper",
           "sensor_label": "Label for sensors Assist can read",
           "low_battery_percent": "Low battery threshold"
         },
         "data_description": {
           "weather_entity": "Leave blank to use the default or first available weather entity.",
+          "todo_entity": "Used when you say my to-do list or my task list.",
+          "timer_entity": "Optional. Choose a Home Assistant Timer helper to use with phrases like start a home timer for five minutes.",
           "sensor_label": "Apply this label directly to the sensors you want to include in voice replies."
         }
       },
@@ -23,8 +27,14 @@
           "weather_entity": "Weather",
           "calendar_entity": "Calendar",
           "shopping_entity": "Shopping list",
+          "todo_entity": "Default to-do list",
+          "timer_entity": "Home timer helper",
           "sensor_label": "Label for sensors Assist can read",
           "low_battery_percent": "Low battery threshold"
+        },
+        "data_description": {
+          "todo_entity": "Used when you say my to-do list or my task list.",
+          "timer_entity": "Optional. Choose a Home Assistant Timer helper to use with phrases like start a home timer for five minutes."
         }
       }
     },

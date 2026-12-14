@@ -90,9 +90,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: AssistVoiceConfigEntry) 
 
     aliases: dict[str, list[str]] = {}
     for subentry in entry.get_subentries_of_type(SUBENTRY_ALIAS):
-        if subentry.data["preset"] in catalog.presets:
-            aliases.setdefault(subentry.data["preset"], []).extend(
-                subentry.data["phrases"]
+        if preset := catalog.presets.get(subentry.data["preset"]):
+            aliases.setdefault(preset.key, []).extend(
+                preset.expand_alias(phrase) for phrase in subentry.data["phrases"]
             )
         else:
             _LOGGER.warning("Preset for voice alias %s is unavailable", subentry.title)
@@ -177,7 +177,7 @@ def _create_script(
             cv.SCRIPT_SCHEMA(actions),
             group["alias"],
             DOMAIN,
-            script_mode=SCRIPT_MODE_PARALLEL,
+            script_mode=group.get("mode", SCRIPT_MODE_PARALLEL),
             variables=cv.SCRIPT_VARIABLES_SCHEMA(variables),
         ),
         lookup,

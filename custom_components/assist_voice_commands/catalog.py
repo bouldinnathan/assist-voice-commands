@@ -10,6 +10,7 @@ from homeassistant.util.yaml.loader import load_yaml_dict
 
 CATALOG_FILE = Path(__file__).with_name("assist_voice_commands.yaml")
 SLOT_PATTERN = re.compile(r"\{([a-z_][a-z0-9_]*)\}")
+SENTENCE_SLOT_PATTERN = re.compile(r"\{(?:\d+\.\.\d+:)?([a-z_][a-z0-9_]*)\}")
 
 
 @dataclass(frozen=True, slots=True)
@@ -22,9 +23,17 @@ class Preset:
     sentences: tuple[str, ...]
 
     @property
-    def slots(self) -> set[str]:
-        """Return the wildcard slots required by the request."""
-        return set(SLOT_PATTERN.findall(self.sentences[0]))
+    def slots(self) -> dict[str, str]:
+        """Return the syntax used for each wildcard or number slot."""
+        return {
+            match[1]: match[0]
+            for match in SENTENCE_SLOT_PATTERN.finditer(self.sentences[0])
+        }
+
+    def expand_alias(self, phrase: str) -> str:
+        """Give aliases the same number ranges as their bundled request."""
+        slots = self.slots
+        return SLOT_PATTERN.sub(lambda match: slots.get(match[1], match[0]), phrase)
 
 
 @dataclass(frozen=True, slots=True)
