@@ -1,0 +1,1342 @@
+# Home Assistant package. See README.md for installation and voice examples.
+rest_command:
+  assist_voice_dictionary:
+    url: "https://api.dictionaryapi.dev/api/v2/entries/en/{{ word | urlencode | replace('/', '%2F') }}"
+    timeout: 6
+
+  assist_voice_wikipedia:
+    url: >-
+      https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrnamespace=0&gsrlimit=1&prop=extracts%7Cinfo&inprop=url&exintro=1&explaintext=1&exchars=420&gsrsearch={{ topic | urlencode }}
+    headers:
+      User-Agent: "HomeAssistantAssistVoiceCommands/1.0 (https://www.home-assistant.io/; user-initiated voice lookup)"
+    timeout: 6
+
+automation:
+  - id: assist_voice_current_weather
+    alias: "Assist voice commands · Current weather"
+    mode: parallel
+    variables:
+      # To pick a specific provider, replace this template with its weather entity ID.
+      weather_entity: &assist_weather_entity >-
+        {{ 'weather.forecast_home' if has_value('weather.forecast_home') else
+           (states.weather | rejectattr('state', 'in', ['unknown', 'unavailable'])
+            | map(attribute='entity_id') | first | default('weather.forecast_home')) }}
+      conditions: &assist_weather_conditions
+        clear-night: clear
+        partlycloudy: partly cloudy
+        lightning: thundery
+        lightning-rainy: thunderstorms
+        pouring: heavy rain
+        rainy: rainy
+        snowy-rainy: sleet
+        windy-variant: windy and cloudy
+    triggers:
+      - id: conditions
+        trigger: conversation
+        alias: "Current weather"
+        command:
+          - "what is the weather right now"
+          - "how is the weather outside"
+          - "give me the current weather"
+      - id: temperature
+        trigger: conversation
+        alias: "Outdoor temperature"
+        command:
+          - "what is the outside temperature"
+          - "how warm is it outside"
+          - "how many degrees is it outside"
+      - id: apparent_temperature
+        trigger: conversation
+        alias: "Feels-like temperature"
+        command:
+          - "what does it feel like outside"
+          - "what is the feels like temperature"
+          - "give me the apparent temperature outside"
+      - id: humidity
+        trigger: conversation
+        alias: "Outdoor humidity"
+        command:
+          - "what is the humidity outside"
+          - "how humid is it outside"
+          - "give me the outdoor humidity"
+      - id: wind_speed
+        trigger: conversation
+        alias: "Wind speed"
+        command:
+          - "how fast is the wind blowing"
+          - "what is the wind speed"
+          - "tell me the current wind speed"
+      - id: wind_bearing
+        trigger: conversation
+        alias: "Wind direction"
+        command:
+          - "which way is the wind coming from"
+          - "what is the wind direction"
+          - "where is the wind coming from"
+      - id: wind_gust_speed
+        trigger: conversation
+        alias: "Wind gusts"
+        command:
+          - "how strong are the wind gusts"
+          - "what is the wind gust speed"
+          - "give me the current wind gusts"
+      - id: cloud_coverage
+        trigger: conversation
+        alias: "Cloud cover"
+        command:
+          - "how much cloud cover is there"
+          - "what is the cloud cover"
+          - "give me the current cloud cover"
+      - id: pressure
+        trigger: conversation
+        alias: "Air pressure"
+        command:
+          - "what is the outdoor air pressure"
+          - "what is the barometric pressure"
+          - "give me the outside pressure"
+      - id: dew_point
+        trigger: conversation
+        alias: "Dew point"
+        command:
+          - "what is the dew point outside"
+          - "give me the current dew point"
+          - "tell me the outdoor dew point"
+      - id: visibility
+        trigger: conversation
+        alias: "Visibility"
+        command:
+          - "what is the visibility outside"
+          - "how far can I see outside"
+          - "give me the current weather visibility"
+      - id: uv_index
+        trigger: conversation
+        alias: "UV index"
+        command:
+          - "what is the UV index"
+          - "how high is the UV index"
+          - "give me the current UV index"
+    actions:
+      - set_conversation_response: >-
+          {% set metric = trigger.id %}
+          {% set labels = {
+            'temperature': 'outdoor temperature', 'apparent_temperature': 'feels-like temperature',
+            'humidity': 'outdoor humidity', 'wind_speed': 'wind speed', 'wind_bearing': 'wind direction',
+            'wind_gust_speed': 'wind gust speed', 'cloud_coverage': 'cloud cover',
+            'pressure': 'air pressure', 'dew_point': 'dew point', 'visibility': 'visibility',
+            'uv_index': 'UV index'
+          } %}
+          {% set units = {
+            'temperature': 'temperature_unit', 'apparent_temperature': 'temperature_unit',
+            'dew_point': 'temperature_unit', 'wind_speed': 'wind_speed_unit',
+            'wind_gust_speed': 'wind_speed_unit', 'pressure': 'pressure_unit',
+            'visibility': 'visibility_unit'
+          } %}
+          {% set value = state_attr(weather_entity, metric) %}
+          {% if not has_value(weather_entity) %}
+            I can't get current conditions from {{ weather_entity }} right now.
+          {% elif metric == 'conditions' %}
+            {% set condition = states(weather_entity) %}
+            {% set temperature = state_attr(weather_entity, 'temperature') %}
+            It's {{ conditions.get(condition, condition) }} outside
+            {%- if temperature is not none %}, and the temperature is {{ temperature }} {{ state_attr(weather_entity, 'temperature_unit') or 'degrees' }}{% endif %}.
+          {% elif value is none %}
+            This weather provider didn't report the {{ labels[metric] }}.
+          {% elif metric == 'wind_bearing' %}
+            {% set compass = ['north', 'northeast', 'east', 'southeast', 'south', 'southwest', 'west', 'northwest'] %}
+            The wind is coming from the {{ compass[((value | float / 45 + 0.5) | int) % 8] if is_number(value) else value }}.
+          {% else %}
+            {% set unit = (state_attr(weather_entity, units[metric]) or '') if metric in units
+                 else 'percent' if metric in ['humidity', 'cloud_coverage'] else '' %}
+            The {{ labels[metric] }} is {{ value }}{{ ' ' ~ unit if unit else '' }}.
+          {% endif %}
+
+  - id: assist_voice_weather_forecast
+    alias: "Assist voice commands · Weather forecast"
+    mode: parallel
+    variables:
+      weather_entity: *assist_weather_entity
+      conditions: *assist_weather_conditions
+      # Hours after local midnight. Values above 24 are on the following day.
+      hourly_periods:
+        evening: [18, 24]
+        overnight: [18, 30]
+        overnight_freeze: [18, 30]
+        morning_tomorrow: [30, 36]
+        afternoon_tomorrow: [36, 42]
+    triggers:
+      - id: today_summary
+        trigger: conversation
+        alias: "Today's forecast"
+        command:
+          - "what is the forecast for today"
+          - "give me today's weather forecast"
+          - "how will the weather be today"
+      - id: today_high
+        trigger: conversation
+        alias: "Today's high"
+        command:
+          - "what is today's high temperature"
+          - "how hot will it get today"
+          - "what is the high for today"
+      - id: today_low
+        trigger: conversation
+        alias: "Today's low"
+        command:
+          - "what is today's low temperature"
+          - "how cold will it get today"
+          - "what is the low for today"
+      - id: today_precipitation
+        trigger: conversation
+        alias: "Today's chance of precipitation"
+        command:
+          - "will it rain today"
+          - "what is the chance of rain today"
+          - "what is today's chance of precipitation"
+      - id: tomorrow_summary
+        trigger: conversation
+        alias: "Tomorrow's forecast"
+        command:
+          - "what is the forecast for tomorrow"
+          - "give me tomorrow's weather forecast"
+          - "how will the weather be tomorrow"
+      - id: tomorrow_high
+        trigger: conversation
+        alias: "Tomorrow's high"
+        command:
+          - "what is tomorrow's high temperature"
+          - "how hot will it get tomorrow"
+          - "what is the high for tomorrow"
+      - id: tomorrow_low
+        trigger: conversation
+        alias: "Tomorrow's low"
+        command:
+          - "what is tomorrow's low temperature"
+          - "how cold will it get tomorrow"
+          - "what is the low for tomorrow"
+      - id: tomorrow_precipitation
+        trigger: conversation
+        alias: "Tomorrow's chance of precipitation"
+        command:
+          - "will it rain tomorrow"
+          - "what is the chance of rain tomorrow"
+          - "what is tomorrow's chance of precipitation"
+      - id: hourly
+        trigger: conversation
+        alias: "Next three forecast hours"
+        command:
+          - "give me the hourly forecast"
+          - "what's the weather for the next three hours"
+          - "how will the weather change over the next three hours"
+      - id: three_day
+        trigger: conversation
+        alias: "Three-day outlook"
+        command:
+          - "give me the three day forecast"
+          - "what's the weather for the next three days"
+          - "tell me the three day weather outlook"
+      - id: evening
+        trigger: conversation
+        alias: "This evening's forecast"
+        command:
+          - "what is the weather this evening"
+          - "give me the forecast for this evening"
+          - "how will the weather be this evening"
+      - id: overnight
+        trigger: conversation
+        alias: "Tonight's overnight forecast"
+        command:
+          - "what is the overnight forecast"
+          - "give me the weather for tonight"
+          - "what is the weather like overnight"
+      - id: morning_tomorrow
+        trigger: conversation
+        alias: "Tomorrow morning's forecast"
+        command:
+          - "what is the weather tomorrow morning"
+          - "give me tomorrow morning's forecast"
+          - "how will the weather be tomorrow morning"
+      - id: afternoon_tomorrow
+        trigger: conversation
+        alias: "Tomorrow afternoon's forecast"
+        command:
+          - "what is the weather tomorrow afternoon"
+          - "give me tomorrow afternoon's forecast"
+          - "how will the weather be tomorrow afternoon"
+      - id: today_amount
+        trigger: conversation
+        alias: "Today's expected precipitation amount"
+        command:
+          - "how much precipitation is forecast today"
+          - "how much precipitation are we expecting today"
+          - "what is today's precipitation total forecast"
+      - id: tomorrow_amount
+        trigger: conversation
+        alias: "Tomorrow's expected precipitation amount"
+        command:
+          - "how much precipitation is forecast tomorrow"
+          - "how much precipitation are we expecting tomorrow"
+          - "what is tomorrow's precipitation total forecast"
+      - id: overnight_freeze
+        trigger: conversation
+        alias: "Overnight freezing temperatures"
+        command:
+          - "will it get below freezing tonight"
+          - "will temperatures reach freezing overnight"
+          - "is freezing weather expected tonight"
+    actions:
+      - variables:
+          forecast_type: "{{ 'hourly' if trigger.id == 'hourly' or trigger.id in hourly_periods else 'daily' }}"
+          # Home Assistant's weather forecast feature flags: daily = 1, hourly = 2.
+          forecast_feature: "{{ 2 if forecast_type == 'hourly' else 1 }}"
+          features: "{{ state_attr(weather_entity, 'supported_features') | int(0) }}"
+      - if: "{{ not has_value(weather_entity) or not (features | bitwise_and(forecast_feature)) }}"
+        then:
+          - set_conversation_response: "The {{ forecast_type }} forecast is unavailable from {{ weather_entity }}."
+          - stop: "Requested forecast unavailable"
+      - action: weather.get_forecasts
+        target:
+          entity_id: "{{ weather_entity }}"
+        data:
+          type: "{{ forecast_type }}"
+        response_variable: weather_response
+        continue_on_error: true
+      - set_conversation_response: >-
+          {% macro describe(row) -%}
+            {%- set unit = state_attr(weather_entity, 'temperature_unit') or 'degrees' -%}
+            {%- if row.get('condition') -%}
+              {{ conditions.get(row.condition, row.condition) }}
+            {%- endif -%}
+            {%- if row.get('temperature') is not none -%}
+              {{ ', ' if row.get('condition') else '' }}{{ 'high ' if forecast_type == 'daily' else '' }}{{ row.temperature }} {{ unit }}
+            {%- endif -%}
+            {%- if forecast_type == 'daily' and row.get('templow') is not none -%}
+              {{ ', ' if row.get('condition') or row.get('temperature') is not none else '' }}low {{ row.templow }} {{ unit }}
+            {%- endif -%}
+            {%- if row.get('precipitation_probability') is not none -%}
+              {{ ', ' if row.get('condition') or row.get('temperature') is not none or row.get('templow') is not none else '' }}{{ row.precipitation_probability }} percent chance of precipitation
+            {%- endif -%}
+          {%- endmacro %}
+          {% set rows = (weather_response | default({})).get(weather_entity, {}).get('forecast', []) or [] %}
+          {% set current = now() %}
+          {% set today = current.date() %}
+          {% set tomorrow = today + timedelta(days=1) %}
+          {% set unit = state_attr(weather_entity, 'temperature_unit') or 'degrees' %}
+          {% set collected = namespace(entries=[]) %}
+          {% set period = hourly_periods.get(trigger.id) %}
+          {% if period is not none %}
+            {% set window_start = as_timestamp(today_at() + timedelta(hours=period[0])) %}
+            {% set window_end = as_timestamp(today_at() + timedelta(hours=period[1])) %}
+          {% endif %}
+          {% for row in rows | sort(attribute='datetime') %}
+            {% set timestamp = as_datetime(row.get('datetime'), none) %}
+            {% if timestamp is not none %}
+              {% set local = as_local(timestamp) %}
+              {% set forecast_time = as_timestamp(timestamp) %}
+              {% if forecast_type == 'daily' or (forecast_time >= as_timestamp(current)
+                    and (period is none or window_start <= forecast_time < window_end)) %}
+                {% set collected.entries = collected.entries + [{'when': local, 'data': row}] %}
+              {% endif %}
+            {% endif %}
+          {% endfor %}
+          {% if trigger.id == 'overnight_freeze' %}
+            {% set temperatures = collected.entries | map(attribute='data.temperature', default=none)
+                 | select('number') | list %}
+            {% set freezing = {'°F': 32, '°C': 0, 'K': 273.15}.get(unit) %}
+            {% if not temperatures or freezing is none %}
+              I don't have enough temperature data for tonight's freezing forecast.
+            {% else %}
+              {% set low = temperatures | min %}
+              The lowest available overnight forecast is {{ low }} {{ unit }}.
+              {{ 'That reaches freezing.' if low <= freezing else 'That stays above freezing.' }}
+            {% endif %}
+          {% elif forecast_type == 'hourly' or trigger.id == 'three_day' %}
+            {% set report = namespace(lines=[]) %}
+            {% for entry in collected.entries %}
+              {% set day = entry.when.date() %}
+              {% if forecast_type == 'hourly' or today <= day < today + timedelta(days=3) %}
+                {% set details = describe(entry.data) | trim %}
+                {% if details %}
+                  {% set label = entry.when.strftime('%-I:%M %p') if forecast_type == 'hourly' else entry.when.strftime('%A') %}
+                  {% set report.lines = report.lines + [label ~ ', ' ~ details] %}
+                {% endif %}
+              {% endif %}
+            {% endfor %}
+            {% if period is not none and report.lines | length > 3 %}
+              {{ [report.lines[0], report.lines[report.lines | length // 2], report.lines[-1]] | join('. ') }}.
+            {% elif report.lines %}
+              {{ report.lines[:3] | join('. ') }}.
+            {% else %}
+              I don't have forecast details for that period.
+            {% endif %}
+          {% else %}
+            {% set period, _, metric = trigger.id.partition('_') %}
+            {% set day = today if period == 'today' else tomorrow %}
+            {% set match = namespace(row=none) %}
+            {% for entry in collected.entries if entry.when.date() == day %}
+              {% set match.row = entry.data %}
+              {% break %}
+            {% endfor %}
+            {% if match.row is none %}
+              I don't have a forecast for {{ period }}.
+            {% elif metric == 'summary' %}
+              {% set details = describe(match.row) | trim %}
+              {{ (period | capitalize) ~ ', ' ~ details ~ '.' if details else "I don't have forecast details for " ~ period ~ '.' }}
+            {% elif metric == 'amount' %}
+              {% set amount = match.row.get('precipitation') %}
+              {% set precipitation_unit = state_attr(weather_entity, 'precipitation_unit') %}
+              {% if amount is not none and precipitation_unit %}
+                The forecast calls for {{ amount }} {{ precipitation_unit }} of precipitation {{ period }}.
+              {% else %}
+                This weather provider didn't report a precipitation amount for {{ period }}.
+              {% endif %}
+            {% else %}
+              {% set field = {'high': 'temperature', 'low': 'templow', 'precipitation': 'precipitation_probability'}[metric] %}
+              {% set value = match.row.get(field) %}
+              {% if value is none %}
+                This weather provider didn't report {{ 'the chance of precipitation' if metric == 'precipitation' else 'a forecast ' ~ metric }} for {{ period }}.
+              {% elif metric == 'precipitation' %}
+                There is a {{ value }} percent chance of precipitation {{ period }}.
+              {% else %}
+                The forecast {{ metric }} for {{ period }} is {{ value }} {{ unit }}.
+              {% endif %}
+            {% endif %}
+          {% endif %}
+
+  - id: assist_voice_sun
+    alias: "Assist voice commands · Sunrise and sunset"
+    mode: parallel
+    triggers:
+      - id: sunrise
+        trigger: conversation
+        alias: "Next sunrise"
+        command:
+          - "what time is sunrise"
+          - "when is the next sunrise"
+          - "when will the sun come up"
+      - id: sunset
+        trigger: conversation
+        alias: "Next sunset"
+        command:
+          - "what time is sunset"
+          - "when is the next sunset"
+          - "when will the sun go down"
+      - id: dawn
+        trigger: conversation
+        alias: "Next dawn"
+        command:
+          - "what time is dawn"
+          - "when is the next dawn"
+          - "when does morning twilight begin"
+      - id: dusk
+        trigger: conversation
+        alias: "Next dusk"
+        command:
+          - "what time is dusk"
+          - "when is the next dusk"
+          - "when does evening twilight end"
+      - id: solar_noon
+        trigger: conversation
+        alias: "Next solar noon"
+        command:
+          - "what time is solar noon"
+          - "when is the next solar noon"
+          - "when will the sun be highest"
+      - id: sun_up
+        trigger: conversation
+        alias: "Whether the sun is up"
+        command:
+          - "is the sun up"
+          - "is the sun above the horizon"
+          - "has the sun risen yet"
+      - id: until_sunrise
+        trigger: conversation
+        alias: "Time until sunrise"
+        command:
+          - "how long until sunrise"
+          - "how much time until the sun comes up"
+          - "how many hours until sunrise"
+      - id: until_sunset
+        trigger: conversation
+        alias: "Time until sunset"
+        command:
+          - "how long until sunset"
+          - "how much time until the sun goes down"
+          - "how many hours until sunset"
+      - id: sunrise_and_sunset
+        trigger: conversation
+        alias: "Both sunrise and sunset times"
+        command:
+          - "what time are sunrise and sunset"
+          - "tell me the next sunrise and sunset"
+          - "when will the sun rise and set"
+      - id: sun_elevation
+        trigger: conversation
+        alias: "Sun elevation above or below the horizon"
+        command:
+          - "how high is the sun"
+          - "what is the sun's elevation"
+          - "tell me the solar elevation"
+      - id: sun_direction
+        trigger: conversation
+        alias: "Whether the sun is climbing or descending"
+        command:
+          - "is the sun climbing or descending"
+          - "is the sun currently rising or falling"
+          - "which way is the sun's elevation changing"
+    actions:
+      - set_conversation_response: >-
+          {% macro local_time(upcoming) -%}
+            {%- set local = as_local(upcoming) -%}
+            {%- set offset = (local.date() - now().date()).days -%}
+            {%- set day = 'today' if offset == 0 else 'tomorrow' if offset == 1 else local.strftime('%A, %B %-d') -%}
+            {{ day }} at {{ local.strftime('%-I:%M %p') }}
+          {%- endmacro %}
+          {% set request = trigger.id %}
+          {% if not has_value('sun.sun') %}
+            The Sun integration is unavailable right now.
+          {% elif request == 'sun_up' %}
+            The sun is {{ 'above' if is_state('sun.sun', 'above_horizon') else 'below' }} the horizon.
+          {% elif request == 'sunrise_and_sunset' %}
+            {% set sunrise = as_datetime(state_attr('sun.sun', 'next_rising'), none) %}
+            {% set sunset = as_datetime(state_attr('sun.sun', 'next_setting'), none) %}
+            {% if sunrise %}The next sunrise is {{ local_time(sunrise) }}.{% else %}I don't have the next sunrise time.{% endif %}
+            {% if sunset %}The next sunset is {{ local_time(sunset) }}.{% else %}I don't have the next sunset time.{% endif %}
+          {% elif request == 'sun_elevation' %}
+            {% set elevation = state_attr('sun.sun', 'elevation') %}
+            {% if elevation is none %}
+              The Sun integration didn't report an elevation.
+            {% elif elevation == 0 %}
+              The sun is at the horizon.
+            {% else %}
+              The sun is {{ elevation | abs | round(1) }} degrees {{ 'above' if elevation > 0 else 'below' }} the horizon.
+            {% endif %}
+          {% elif request == 'sun_direction' %}
+            {% set rising = state_attr('sun.sun', 'rising') %}
+            {% if rising is none %}The Sun integration didn't report a direction.{% else %}The sun's elevation is {{ 'increasing' if rising else 'decreasing' }}.{% endif %}
+          {% else %}
+            {% set event = request | replace('until_', '') %}
+            {% set attribute = {
+              'sunrise': 'next_rising', 'sunset': 'next_setting', 'dawn': 'next_dawn',
+              'dusk': 'next_dusk', 'solar_noon': 'next_noon'
+            }[event] %}
+            {% set label = event | replace('_', ' ') %}
+            {% set upcoming = as_datetime(state_attr('sun.sun', attribute), none) %}
+            {% if upcoming is none %}
+              The Sun integration has no upcoming {{ label }} time.
+            {% elif request.startswith('until_') %}
+              {% set minutes = [0, ((as_timestamp(upcoming) - as_timestamp(now())) / 60) | round(0, 'ceil') | int] | max %}
+              {% set hours, remainder = minutes // 60, minutes % 60 %}
+              {% set duration = [hours ~ (' hour' if hours == 1 else ' hours') if hours else '',
+                 remainder ~ (' minute' if remainder == 1 else ' minutes') if remainder or not hours else ''] %}
+              The next {{ label }} is in {{ duration | select | join(' and ') }}.
+            {% else %}
+              The next {{ label }} is {{ local_time(upcoming) }}.
+            {% endif %}
+          {% endif %}
+
+  - id: assist_voice_calendar
+    alias: "Assist voice commands · Calendar"
+    mode: parallel
+    variables:
+      # Replace with the calendar Assist should read aloud.
+      calendar_entity: calendar.home
+    triggers:
+      - id: today_agenda
+        trigger: conversation
+        alias: "Today's agenda"
+        command:
+          - "what's on my calendar today"
+          - "read my agenda for today"
+          - "what do I have scheduled today"
+      - id: tomorrow_agenda
+        trigger: conversation
+        alias: "Tomorrow's agenda"
+        command:
+          - "what's on my calendar tomorrow"
+          - "read my agenda for tomorrow"
+          - "what do I have scheduled tomorrow"
+      - id: seven_day_agenda
+        trigger: conversation
+        alias: "Next seven days"
+        command:
+          - "what's on my calendar for the next seven days"
+          - "read my agenda for the next seven days"
+          - "what do I have scheduled over the next week"
+      - id: weekend_agenda
+        trigger: conversation
+        alias: "Weekend agenda"
+        command:
+          - "what's on my calendar this weekend"
+          - "read my weekend agenda"
+          - "what do I have scheduled this weekend"
+      - id: next_event
+        trigger: conversation
+        alias: "Next upcoming event"
+        command:
+          - "what's my next calendar event"
+          - "what do I have coming up next"
+          - "when is my next appointment"
+      - id: first_tomorrow
+        trigger: conversation
+        alias: "First event tomorrow"
+        command:
+          - "what's my first event tomorrow"
+          - "when does my first appointment start tomorrow"
+          - "tell me my first calendar event tomorrow"
+      - id: today_count
+        trigger: conversation
+        alias: "Number of events today"
+        command:
+          - "how many events do I have today"
+          - "count my calendar events today"
+          - "how full is my calendar today"
+      - id: tomorrow_busy
+        trigger: conversation
+        alias: "Whether tomorrow has events"
+        command:
+          - "do I have anything scheduled tomorrow"
+          - "is my calendar empty tomorrow"
+          - "do I have any events tomorrow"
+      - id: seven_day_count
+        trigger: conversation
+        alias: "Number of events in the next seven days"
+        command:
+          - "how many events do I have in the next seven days"
+          - "count my calendar events for the next week"
+          - "how many appointments do I have over the next seven days"
+      - id: now_event
+        trigger: conversation
+        alias: "Events happening now"
+        command:
+          - "am I in a calendar event now"
+          - "what's happening on my calendar right now"
+          - "is anything scheduled right now"
+      - id: all_day_today
+        trigger: conversation
+        alias: "Today's all-day events"
+        command:
+          - "what all day events do I have today"
+          - "read today's all day events"
+          - "do I have anything that lasts all day on my calendar today"
+      - id: later_today
+        trigger: conversation
+        alias: "Events starting later today"
+        command:
+          - "what is left on my calendar today"
+          - "what meetings are still coming up today"
+          - "what events are starting later today"
+      - id: afternoon_agenda
+        trigger: conversation
+        alias: "This afternoon's agenda"
+        command:
+          - "what's on my calendar this afternoon"
+          - "read my agenda for this afternoon"
+          - "what am I doing this afternoon"
+      - id: evening_agenda
+        trigger: conversation
+        alias: "This evening's agenda"
+        command:
+          - "what's on my calendar this evening"
+          - "read my agenda for this evening"
+          - "what do I have scheduled tonight"
+      - id: next_workweek
+        trigger: conversation
+        alias: "Next Monday through Friday's agenda"
+        command:
+          - "what's on my calendar next workweek"
+          - "read my calendar for next Monday through Friday"
+          - "what do I have scheduled next workweek"
+      - id: next_location
+        trigger: conversation
+        alias: "Location of the next event"
+        command:
+          - "where is my next calendar event"
+          - "where do I need to go for my next appointment"
+          - "what is the location of my next event"
+      - id: next_countdown
+        trigger: conversation
+        alias: "Time until the next event"
+        command:
+          - "how long until my next calendar event"
+          - "how much time before my next appointment"
+          - "how soon is my next calendar event"
+    actions:
+      - if: "{{ not has_value(calendar_entity) }}"
+        then:
+          - set_conversation_response: "I can't read {{ calendar_entity }}. Check the calendar entity ID in the voice commands package."
+          - stop: "Calendar unavailable"
+      - variables:
+          request: "{{ trigger.id }}"
+          today: "{{ today_at() }}"
+          current: "{{ now() }}"
+          next_requests: [next_event, next_location, next_countdown]
+          # Saturday offset is -1 on Sunday, so “this weekend” still refers to the current weekend.
+          saturday_offset: "{{ 5 - now().weekday() }}"
+          monday_offset: "{{ 7 - now().weekday() }}"
+          agenda_start: >-
+            {% set midnight = as_local(as_datetime(today)) %}
+            {% if request in ['tomorrow_agenda', 'first_tomorrow', 'tomorrow_busy'] %}
+              {{ midnight + timedelta(days=1) }}
+            {% elif request == 'weekend_agenda' %}
+              {{ midnight + timedelta(days=saturday_offset) }}
+            {% elif request == 'next_workweek' %}
+              {{ midnight + timedelta(days=monday_offset) }}
+            {% elif request == 'afternoon_agenda' %}
+              {{ midnight + timedelta(hours=12) }}
+            {% elif request == 'evening_agenda' %}
+              {{ midnight + timedelta(hours=18) }}
+            {% elif request in next_requests or request in ['later_today', 'now_event'] %}
+              {{ current }}
+            {% else %}
+              {{ today }}
+            {% endif %}
+          agenda_end: >-
+            {% set midnight = as_local(as_datetime(today)) %}
+            {% if request in ['tomorrow_agenda', 'first_tomorrow', 'tomorrow_busy'] %}
+              {{ midnight + timedelta(days=2) }}
+            {% elif request == 'weekend_agenda' %}
+              {{ midnight + timedelta(days=saturday_offset + 2) }}
+            {% elif request in ['seven_day_agenda', 'seven_day_count'] %}
+              {{ midnight + timedelta(days=7) }}
+            {% elif request == 'next_workweek' %}
+              {{ midnight + timedelta(days=monday_offset + 5) }}
+            {% elif request == 'afternoon_agenda' %}
+              {{ midnight + timedelta(hours=18) }}
+            {% elif request in next_requests %}
+              {{ as_local(as_datetime(current)) + timedelta(days=30) }}
+            {% elif request == 'now_event' %}
+              {{ as_datetime(current) + timedelta(seconds=1) }}
+            {% else %}
+              {{ midnight + timedelta(days=1) }}
+            {% endif %}
+      - action: calendar.get_events
+        target:
+          entity_id: "{{ calendar_entity }}"
+        data:
+          start_date_time: "{{ agenda_start }}"
+          end_date_time: "{{ agenda_end }}"
+        response_variable: calendar_response
+        continue_on_error: true
+      - set_conversation_response: >-
+          {% set payload = (calendar_response | default({})).get(calendar_entity) %}
+          {% if payload is none %}
+            I couldn't retrieve the events from {{ calendar_entity }}.
+          {% else %}
+            {% set local_now = as_local(as_datetime(current)) %}
+            {% set timestamp = as_timestamp(local_now) %}
+            {% set window_start = as_local(as_datetime(agenda_start)) %}
+            {% set events = namespace(items=[]) %}
+            {% for event in payload.get('events', []) %}
+              {% set start = event.get('start', '') %}
+              {% set end = event.get('end', '') %}
+              {% set all_day = start | length == 10 %}
+              {% set start_at = as_datetime(start, none) %}
+              {% set end_at = as_datetime(end, none) %}
+              {% if start_at is not none and end_at is not none %}
+                {% if all_day %}
+                  {% set start_at = start_at.replace(tzinfo=local_now.tzinfo) %}
+                  {% set end_at = end_at.replace(tzinfo=local_now.tzinfo) %}
+                {% endif %}
+                {% set starts = as_timestamp(start_at) %}
+                {% set ends = as_timestamp(end_at) %}
+                {% if ((request not in next_requests and request != 'later_today') or starts >= timestamp)
+                      and (request != 'first_tomorrow' or starts >= as_timestamp(window_start))
+                      and (request != 'now_event' or starts <= timestamp < ends)
+                      and (request != 'all_day_today' or all_day) %}
+                  {% set local = as_local(start_at) %}
+                  {% set label = 'all day' if all_day else local.strftime('%-I:%M %p') %}
+                  {% if starts < as_timestamp(window_start) and not all_day %}
+                    {% set label = 'continuing from ' ~ label %}
+                  {% endif %}
+                  {% if request in ['seven_day_agenda', 'weekend_agenda', 'next_workweek', 'next_event'] %}
+                    {% set label = local.strftime('%A, %B %-d') ~ ', ' ~ label %}
+                  {% endif %}
+                  {% set summary = event.get('summary') or 'Untitled event' %}
+                  {% set events.items = events.items + [{
+                    'starts': starts, 'text': label ~ ', ' ~ summary, 'summary': summary,
+                    'location': event.get('location')
+                  }] %}
+                {% endif %}
+              {% endif %}
+            {% endfor %}
+            {% set sorted_events = events.items | sort(attribute='starts') %}
+            {% set count = sorted_events | length %}
+            {% set event_label = 'event' if count == 1 else 'events' %}
+            {% if request == 'today_count' %}
+              You have {{ count }} calendar {{ event_label }} today.
+            {% elif request == 'seven_day_count' %}
+              You have {{ count }} calendar {{ event_label }} over the next seven days, including today.
+            {% elif request == 'tomorrow_busy' %}
+              {% if count %}You have {{ count }} calendar {{ event_label }} tomorrow.{% else %}Your calendar is clear tomorrow.{% endif %}
+            {% elif request in next_requests %}
+              {% if not count %}
+                No upcoming events in the next 30 days.
+              {% elif request == 'next_location' %}
+                {% set event = sorted_events[0] %}
+                {% if event.location %}The location for {{ event.summary }} is {{ event.location }}.{% else %}There is no location listed for {{ event.summary }}.{% endif %}
+              {% elif request == 'next_countdown' %}
+                {% set event = sorted_events[0] %}
+                {% set minutes = ((event.starts - timestamp) / 60) | round(0, 'ceil') | int %}
+                {% set days, hours, remainder = minutes // 1440, minutes // 60 % 24, minutes % 60 %}
+                {% set duration = [days ~ (' day' if days == 1 else ' days') if days else '',
+                  hours ~ (' hour' if hours == 1 else ' hours') if hours else '',
+                  remainder ~ (' minute' if remainder == 1 else ' minutes') if remainder or not (days or hours) else ''] %}
+                {{ event.summary }} starts in {{ duration | select | join(', ') }}.
+              {% else %}
+                Your next event is {{ sorted_events[0].text }}.
+              {% endif %}
+            {% elif request == 'first_tomorrow' %}
+              {% if count %}Your first event tomorrow is {{ sorted_events[0].text }}.{% else %}Your calendar is clear tomorrow.{% endif %}
+            {% elif request == 'now_event' %}
+              {% if count %}Happening now, {{ sorted_events[:5] | map(attribute='summary') | join(', ') }}{{ ', and ' ~ (count - 5) ~ ' more' if count > 5 else '' }}.{% else %}No calendar events are happening right now.{% endif %}
+            {% else %}
+              {% set period = {
+                'today_agenda': 'today', 'tomorrow_agenda': 'tomorrow',
+                'seven_day_agenda': 'over the next seven days, including today',
+                'weekend_agenda': 'this weekend', 'all_day_today': 'all day today',
+                'later_today': 'later today', 'afternoon_agenda': 'this afternoon',
+                'evening_agenda': 'this evening', 'next_workweek': 'next Monday through Friday'
+              }[request] %}
+              {% if count %}
+                You have {{ count }} {{ event_label }} {{ period }}.
+                {{ sorted_events[:5] | map(attribute='text') | join('. ') }}.
+                {{ 'And ' ~ (count - 5) ~ ' more.' if count > 5 else '' }}
+              {% else %}
+                No events scheduled {{ period }}.
+              {% endif %}
+            {% endif %}
+          {% endif %}
+
+  - id: assist_voice_spelling
+    alias: "Assist voice commands · Spelling"
+    mode: parallel
+    triggers:
+      - id: spell
+        trigger: conversation
+        alias: "Spell a word or name"
+        command:
+          - "spell {word}"
+          - "how do you spell {word}"
+          - "what is the spelling of {word}"
+      - id: nato
+        trigger: conversation
+        alias: "Spell using the NATO alphabet"
+        command:
+          - "use the NATO alphabet to spell {word}"
+          - "in the NATO alphabet how do you spell {word}"
+          - "NATO spell {word}"
+      - id: letter_count
+        trigger: conversation
+        alias: "Count the letters in a word"
+        command:
+          - "how many letters are in {word}"
+          - "count the letters in {word}"
+          - "what is the letter count of {word}"
+    actions:
+      - set_conversation_response: >-
+          {% set word = trigger.slots.word | trim %}
+          {% set letters = word | regex_findall('[^\\W\\d_]') %}
+          {% set alphabet = {
+            'a': 'Alfa', 'b': 'Bravo', 'c': 'Charlie', 'd': 'Delta', 'e': 'Echo',
+            'f': 'Foxtrot', 'g': 'Golf', 'h': 'Hotel', 'i': 'India', 'j': 'Juliett',
+            'k': 'Kilo', 'l': 'Lima', 'm': 'Mike', 'n': 'November', 'o': 'Oscar',
+            'p': 'Papa', 'q': 'Quebec', 'r': 'Romeo', 's': 'Sierra', 't': 'Tango',
+            'u': 'Uniform', 'v': 'Victor', 'w': 'Whiskey', 'x': 'X-ray',
+            'y': 'Yankee', 'z': 'Zulu', ' ': 'space', '-': 'hyphen', "'": 'apostrophe'
+          } %}
+          {% if trigger.id == 'letter_count' %}
+            {{ word }} has {{ letters | length }} {{ 'letter' if letters | length == 1 else 'letters' }}.
+          {% else %}
+            {% set spoken = namespace(parts=[]) %}
+            {% set marks = {' ': 'space', '-': 'hyphen', "'": 'apostrophe'} %}
+            {% for letter in word %}
+              {% set part = alphabet.get(letter | lower, letter | upper) if trigger.id == 'nato'
+                   else marks.get(letter, letter | upper) %}
+              {% set spoken.parts = spoken.parts + [part] %}
+            {% endfor %}
+            I heard {{ word }}. {{ spoken.parts | join(', ') }}.
+          {% endif %}
+
+  - id: assist_voice_dictionary
+    alias: "Assist voice commands · Dictionary"
+    mode: parallel
+    triggers:
+      - id: definition
+        trigger: conversation
+        alias: "Define a word"
+        command:
+          - "define {word}"
+          - "what does {word} mean"
+          - "give me the definition of {word}"
+      - id: parts_of_speech
+        trigger: conversation
+        alias: "Find a word's parts of speech"
+        command:
+          - "what part of speech is {word}"
+          - "give me the parts of speech for {word}"
+          - "how is {word} classified in the dictionary"
+      - id: synonyms
+        trigger: conversation
+        alias: "Find synonyms"
+        command:
+          - "what are synonyms for {word}"
+          - "give me a synonym for {word}"
+          - "what is another word for {word}"
+      - id: antonyms
+        trigger: conversation
+        alias: "Find antonyms"
+        command:
+          - "what are antonyms for {word}"
+          - "give me an antonym for {word}"
+          - "what is the opposite of {word}"
+      - id: example
+        trigger: conversation
+        alias: "Hear a word in a sentence"
+        command:
+          - "use {word} in a sentence"
+          - "give me an example sentence for {word}"
+          - "give me an example of how to use {word}"
+      - id: exists
+        trigger: conversation
+        alias: "Check whether a word is in the dictionary"
+        command:
+          - "is {word} in the dictionary"
+          - "does the dictionary have {word}"
+          - "check if {word} is in the dictionary"
+      - id: meanings
+        trigger: conversation
+        alias: "Hear up to three meanings of a word"
+        command:
+          - "what are the different meanings of {word}"
+          - "list the dictionary meanings of {word}"
+          - "give me several definitions of {word}"
+    actions:
+      - variables:
+          word: "{{ trigger.slots.word | trim }}"
+      - action: rest_command.assist_voice_dictionary
+        data:
+          word: "{{ word | lower }}"
+        response_variable: dictionary_response
+        continue_on_error: true
+      - set_conversation_response: >-
+          {% set result = dictionary_response | default({}) %}
+          {% set entries = result.get('content') %}
+          {% if result.get('status') == 404 %}
+            I couldn't find {{ word }} in the English dictionary.
+          {% elif result.get('status') == 429 %}
+            The dictionary is limiting requests right now. Try again in a little while.
+          {% elif result.get('status') != 200 or entries is not sequence or entries is string or entries is mapping %}
+            I couldn't reach the English dictionary right now.
+          {% elif not entries %}
+            I couldn't find {{ word }} in the English dictionary.
+          {% elif trigger.id == 'exists' %}
+            The English dictionary has an entry for {{ word }}.
+          {% else %}
+            {% set meanings = entries | map(attribute='meanings', default=[]) | sum(start=[]) %}
+            {% set definitions = meanings | map(attribute='definitions', default=[]) | sum(start=[]) %}
+            {% set request = trigger.id %}
+            {% if request == 'definition' %}
+              {% set definition = definitions | selectattr('definition', 'defined') | map(attribute='definition') | first | default('') %}
+              {% if definition %}The definition of {{ word }}. {{ definition }}{% else %}The dictionary returned no definition for {{ word }}.{% endif %}
+            {% elif request == 'meanings' %}
+              {% set leading = namespace(definitions=[]) %}
+              {% for meaning in meanings %}
+                {% set first_definition = meaning.get('definitions', []) | first | default({}) %}
+                {% if first_definition.get('definition') %}
+                  {% set leading.definitions = leading.definitions + [first_definition.definition] %}
+                {% endif %}
+              {% endfor %}
+              {% set all_definitions = definitions | selectattr('definition', 'defined') | map(attribute='definition') | select | list %}
+              {% set results = (leading.definitions + all_definitions) | unique | list %}
+              {% if results %}
+                Definitions for {{ word }}.
+                {% for meaning in results[:3] %}{{ loop.index }}. {{ meaning }}{{ '' if meaning[-1] in '.!?' else '.' }} {% endfor %}
+              {% else %}
+                The dictionary returned no definitions for {{ word }}.
+              {% endif %}
+            {% elif request == 'parts_of_speech' %}
+              {% set parts = meanings | selectattr('partOfSpeech', 'defined') | map(attribute='partOfSpeech') | unique | list %}
+              {% if parts %}Parts of speech for {{ word }} include {{ parts | join(', ') }}.{% else %}The dictionary has no part of speech for {{ word }}.{% endif %}
+            {% elif request == 'example' %}
+              {% set example = definitions | selectattr('example', 'defined') | map(attribute='example') | select | first | default('') %}
+              {% if example %}Here's an example. {{ example }}{% else %}The dictionary has no example sentence for {{ word }}.{% endif %}
+            {% else %}
+              {% set from_meanings = meanings | map(attribute=request, default=[]) | sum(start=[]) %}
+              {% set from_definitions = definitions | map(attribute=request, default=[]) | sum(start=[]) %}
+              {% set matches = (from_meanings + from_definitions) | unique | list %}
+              {% if matches %}{{ request | capitalize }} for {{ word }} include {{ matches[:5] | join(', ') }}.{% else %}The dictionary lists no {{ request }} for {{ word }}.{% endif %}
+            {% endif %}
+          {% endif %}
+
+  - id: assist_voice_wikipedia
+    alias: "Assist voice commands · Wikipedia"
+    mode: parallel
+    triggers:
+      - id: summary
+        trigger: conversation
+        alias: "Read a Wikipedia introduction"
+        command:
+          - "look up {topic} on Wikipedia"
+          - "Wikipedia summary for {topic}"
+          - "what does Wikipedia say about {topic}"
+      - id: title
+        trigger: conversation
+        alias: "Identify the best matching Wikipedia article"
+        command:
+          - "find the Wikipedia article title for {topic}"
+          - "which Wikipedia article matches {topic}"
+          - "what is the Wikipedia article called for {topic}"
+      - id: link
+        trigger: conversation
+        alias: "Get the Wikipedia article link"
+        command:
+          - "give me the Wikipedia link for {topic}"
+          - "what's the Wikipedia URL for {topic}"
+          - "get the Wikipedia article link for {topic}"
+    actions:
+      - variables:
+          topic: "{{ trigger.slots.topic | trim }}"
+      - action: rest_command.assist_voice_wikipedia
+        data:
+          topic: "{{ topic }}"
+        response_variable: wikipedia_response
+        continue_on_error: true
+      - set_conversation_response: >-
+          {% set result = wikipedia_response | default({}) %}
+          {% set body = result.get('content') %}
+          {% if result.get('status') == 429 %}
+            Wikipedia is limiting requests right now. Try again in a little while.
+          {% elif result.get('status') != 200 or body is not mapping or body.get('error') %}
+            I couldn't get a response from Wikipedia right now.
+          {% else %}
+            {% set article = body.get('query', {}).get('pages', []) | first | default({}) %}
+            {% set extract = (article.get('extract') or '') | trim | replace('\n', ' ') %}
+            {% if not article.get('title') %}
+              I couldn't find a Wikipedia article for {{ topic }}.
+            {% elif trigger.id == 'link' and article.get('fullurl') %}
+              {{ article.title }} on Wikipedia. {{ article.fullurl }}
+            {% elif trigger.id == 'summary' and extract %}
+              From Wikipedia's article {{ article.title }}. {{ extract }}
+            {% elif trigger.id == 'summary' %}
+              I found {{ article.title }} on Wikipedia. It has no short introduction.
+            {% else %}
+              The best Wikipedia match is {{ article.title }}.
+            {% endif %}
+          {% endif %}
+
+  - id: assist_voice_date
+    alias: "Assist voice commands · Date and time"
+    mode: parallel
+    triggers:
+      - id: tomorrow
+        trigger: conversation
+        alias: "Tomorrow's date"
+        command:
+          - "what date is it tomorrow"
+          - "what day is it tomorrow"
+          - "tell me tomorrow's date"
+      - id: yesterday
+        trigger: conversation
+        alias: "Yesterday's date"
+        command:
+          - "what date was it yesterday"
+          - "what day was it yesterday"
+          - "tell me yesterday's date"
+      - id: week_number
+        trigger: conversation
+        alias: "ISO week number"
+        command:
+          - "what week number is it"
+          - "what is the current ISO week"
+          - "what week of the year is it"
+      - id: remaining_month
+        trigger: conversation
+        alias: "Days left after today in this month"
+        command:
+          - "how many days are left in this month"
+          - "how many days until the end of the month"
+          - "how many more days are in this month"
+      - id: until_midnight
+        trigger: conversation
+        alias: "Time until midnight"
+        command:
+          - "how long until midnight"
+          - "how many hours until midnight"
+          - "how much time is left before midnight"
+      - id: day_of_year
+        trigger: conversation
+        alias: "Day number within the year"
+        command:
+          - "what day number of the year is it"
+          - "what is today's day of the year"
+          - "how many days into the year are we"
+      - id: one_week_from_today
+        trigger: conversation
+        alias: "Date one week from today"
+        command:
+          - "what date is a week from today"
+          - "what is the date seven days from now"
+          - "tell me the date one week from today"
+      - id: next_monday
+        trigger: conversation
+        alias: "Date of the next Monday"
+        command:
+          - "what date is next Monday"
+          - "when is the next Monday"
+          - "tell me the date of the next Monday"
+      - id: month_end
+        trigger: conversation
+        alias: "Date of the last day of this month"
+        command:
+          - "what is the last day of this month"
+          - "what date does this month end"
+          - "when is the end of this month"
+      - id: until_weekend
+        trigger: conversation
+        alias: "Days until the weekend"
+        command:
+          - "how many days until the weekend"
+          - "how long until the weekend starts"
+          - "how many days to go before the weekend"
+    actions:
+      - set_conversation_response: >-
+          {% set today = now().date() %}
+          {% if trigger.id == 'tomorrow' %}
+            Tomorrow is {{ (today + timedelta(days=1)).strftime('%A, %B %-d, %Y') }}.
+          {% elif trigger.id == 'yesterday' %}
+            Yesterday was {{ (today - timedelta(days=1)).strftime('%A, %B %-d, %Y') }}.
+          {% elif trigger.id == 'week_number' %}
+            It's week {{ today.isocalendar()[1] }} of {{ today.isocalendar()[0] }} on the ISO calendar.
+          {% elif trigger.id in ['remaining_month', 'month_end'] %}
+            {% set month_end = (today.replace(day=1) + timedelta(days=32)).replace(day=1) - timedelta(days=1) %}
+            {% if trigger.id == 'month_end' %}
+              The last day of this month is {{ month_end.strftime('%A, %B %-d') }}.
+            {% else %}
+              {% set remaining = (month_end - today).days %}
+            There {{ 'is' if remaining == 1 else 'are' }} {{ remaining }} {{ 'day' if remaining == 1 else 'days' }} left in {{ today.strftime('%B') }} after today.
+            {% endif %}
+          {% elif trigger.id == 'until_midnight' %}
+            {% set midnight = today_at() + timedelta(days=1) %}
+            {% set minutes = ((as_timestamp(midnight) - as_timestamp(now())) / 60) | round(0, 'ceil') | int %}
+            {% set hours, remainder = minutes // 60, minutes % 60 %}
+            {% set duration = [hours ~ (' hour' if hours == 1 else ' hours') if hours else '',
+               remainder ~ (' minute' if remainder == 1 else ' minutes') if remainder or not hours else ''] %}
+            Midnight is in {{ duration | select | join(' and ') }}.
+          {% elif trigger.id == 'one_week_from_today' %}
+            One week from today is {{ (today + timedelta(days=7)).strftime('%A, %B %-d, %Y') }}.
+          {% elif trigger.id == 'next_monday' %}
+            The next Monday is {{ (today + timedelta(days=7 - today.weekday())).strftime('%B %-d, %Y') }}.
+          {% elif trigger.id == 'until_weekend' %}
+            {% set days = 5 - today.weekday() %}
+            {% if days <= 0 %}It's already the weekend.{% else %}The weekend starts in {{ days }} {{ 'day' if days == 1 else 'days' }}.{% endif %}
+          {% else %}
+            Today is day {{ today.strftime('%j') | int }} of {{ today.year }}.
+          {% endif %}
+
+  - id: assist_voice_shopping
+    alias: "Assist voice commands · Shopping list"
+    mode: parallel
+    variables:
+      # Replace if you use a different shopping list entity.
+      shopping_entity: todo.shopping_list
+    triggers:
+      - id: read
+        trigger: conversation
+        alias: "Read unchecked shopping items"
+        command:
+          - "what's on my shopping list"
+          - "read my shopping list"
+          - "tell me what I still need to buy"
+      - id: count
+        trigger: conversation
+        alias: "Count unchecked shopping items"
+        command:
+          - "how many items are on my shopping list"
+          - "count my shopping list items"
+          - "how many items do I still need to buy"
+    actions:
+      - if: "{{ not has_value(shopping_entity) }}"
+        then:
+          - set_conversation_response: "I can't read {{ shopping_entity }}. Check the shopping list entity ID in the voice commands package."
+          - stop: "Shopping list unavailable"
+      - action: todo.get_items
+        target:
+          entity_id: "{{ shopping_entity }}"
+        data:
+          status: needs_action
+        response_variable: shopping_response
+        continue_on_error: true
+      - set_conversation_response: >-
+          {% set payload = (shopping_response | default({})).get(shopping_entity) %}
+          {% if payload is none %}
+            I couldn't retrieve your shopping list.
+          {% else %}
+            {% set items = payload.get('items', []) %}
+            {% set count = items | length %}
+            {% if not count %}
+              Your shopping list has no unchecked items.
+            {% elif trigger.id == 'count' %}
+              There {{ 'is' if count == 1 else 'are' }} {{ count }} unchecked {{ 'item' if count == 1 else 'items' }} on your shopping list.
+            {% else %}
+              Still to buy, {{ items[:10] | map(attribute='summary') | join(', ') }}{{ ', and ' ~ (count - 10) ~ ' more' if count > 10 else '' }}.
+            {% endif %}
+          {% endif %}
+
+  - id: assist_voice_home_sensors
+    alias: "Assist voice commands · Home sensors"
+    mode: parallel
+    variables:
+      # Apply this label directly to sensor and binary sensor entities Assist may read.
+      sensor_label: "Assist status"
+      low_battery_percent: 20
+    triggers:
+      - id: windows
+        trigger: conversation
+        alias: "Find open window sensors"
+        command:
+          - "which window sensors are open"
+          - "are any monitored windows open"
+          - "check my window sensors"
+      - id: doors
+        trigger: conversation
+        alias: "Find open door and garage door sensors"
+        command:
+          - "which door sensors are open"
+          - "are any monitored doors open"
+          - "check my door sensors"
+      - id: moisture
+        trigger: conversation
+        alias: "Read water leak sensors"
+        command:
+          - "are my leak sensors detecting water"
+          - "which leak sensors report water"
+          - "check my water leak sensors"
+      - id: motion
+        trigger: conversation
+        alias: "Read current motion sensors"
+        command:
+          - "which motion sensors are active"
+          - "are my motion sensors detecting movement"
+          - "check the status of my motion sensors"
+      - id: batteries
+        trigger: conversation
+        alias: "Find sensors or devices reporting low batteries"
+        command:
+          - "which devices have low batteries"
+          - "do any monitored devices need batteries"
+          - "check for low batteries"
+      - id: offline
+        trigger: conversation
+        alias: "Find monitored sensors that stopped reporting"
+        command:
+          - "which monitored sensors are unavailable"
+          - "are any monitored sensors offline"
+          - "check for unavailable sensors"
+      - id: sensor_reading
+        trigger: conversation
+        alias: "Read a monitored sensor by name"
+        command:
+          - "read the sensor named {sensor}"
+          - "tell me the reading from {sensor}"
+          - "what does the sensor named {sensor} report"
+      - id: room_humidity
+        trigger: conversation
+        alias: "Read humidity sensors assigned to a room"
+        command:
+          - "what is the humidity in {room}"
+          - "how humid is it in {room}"
+          - "read the humidity sensors in {room}"
+    actions:
+      - set_conversation_response: >-
+          {% macro reading(entity, name) -%}
+            {%- set unit = state_attr(entity, 'unit_of_measurement') -%}
+            {{ name }}, {{ states(entity) }}{{ ' percent' if unit == '%' else ' ' ~ unit if unit else '' }}
+          {%- endmacro %}
+          {% set request = trigger.id %}
+          {% set monitored = label_entities(sensor_label) | select('match', '^(binary_)?sensor\\.') | sort %}
+          {% if not monitored %}
+            Apply the {{ sensor_label }} label to the sensors you want me to read.
+          {% elif request == 'sensor_reading' %}
+            {% set target = trigger.slots.sensor | trim | lower %}
+            {% set matches = namespace(entities=[]) %}
+            {% for entity in monitored %}
+              {% set name = state_attr(entity, 'friendly_name') or entity %}
+              {% if target in [name | lower, entity | lower] %}
+                {% set matches.entities = matches.entities + [entity] %}
+              {% endif %}
+            {% endfor %}
+            {% if not matches.entities %}
+              I couldn't find a sensor labeled {{ sensor_label }} named {{ trigger.slots.sensor }}.
+            {% elif matches.entities | length > 1 %}
+              More than one monitored sensor has that name. Try the entity ID.
+            {% else %}
+              {% set entity = matches.entities[0] %}
+              {% set name = state_attr(entity, 'friendly_name') or entity %}
+              {% if has_value(entity) %}{{ reading(entity, name) }}.{% else %}{{ name }} is unavailable.{% endif %}
+            {% endif %}
+          {% else %}
+            {% set classes = {
+              'windows': ['window'], 'doors': ['door', 'garage_door'],
+              'moisture': ['moisture'], 'motion': ['motion'],
+              'batteries': ['battery'], 'room_humidity': ['humidity']
+            } %}
+            {% set descriptions = {
+              'windows': 'Open window sensors', 'doors': 'Open door sensors',
+              'moisture': 'Leak sensors reporting water', 'motion': 'Sensors reporting motion',
+              'batteries': 'Low battery reports', 'offline': 'Unavailable sensor readings'
+            } %}
+            {% set room = trigger.slots.room | default('') | trim %}
+            {% set room_entities = area_entities(room) if request == 'room_humidity' else [] %}
+            {% set result = namespace(found=[], checked=0, missing=0) %}
+            {% for entity in monitored %}
+              {% set device_class = state_attr(entity, 'device_class') %}
+              {% set domain = entity.split('.')[0] %}
+              {% set name = state_attr(entity, 'friendly_name') or entity %}
+              {% set battery_sensor = device_class == 'battery' and
+                   (domain == 'binary_sensor' or state_attr(entity, 'unit_of_measurement') == '%') %}
+              {% if request == 'offline'
+                    or (request == 'batteries' and battery_sensor)
+                    or (request == 'room_humidity' and device_class == 'humidity' and domain == 'sensor' and entity in room_entities)
+                    or (request in ['windows', 'doors', 'moisture', 'motion'] and domain == 'binary_sensor' and device_class in classes[request]) %}
+                {% set result.checked = result.checked + 1 %}
+                {% if not has_value(entity) %}
+                  {% if request == 'offline' %}
+                    {% set result.found = result.found + [name] %}
+                  {% else %}
+                    {% set result.missing = result.missing + 1 %}
+                  {% endif %}
+                {% elif request == 'room_humidity' %}
+                  {% set result.found = result.found + [reading(entity, name)] %}
+                {% elif request == 'batteries' and domain == 'sensor' %}
+                  {% if not is_number(states(entity)) %}
+                    {% set result.missing = result.missing + 1 %}
+                  {% elif states(entity) | float <= low_battery_percent %}
+                    {% set result.found = result.found + [reading(entity, name)] %}
+                  {% endif %}
+                {% elif request != 'offline' and is_state(entity, 'on') %}
+                  {% set result.found = result.found + [name] %}
+                {% endif %}
+              {% endif %}
+            {% endfor %}
+            {% if not result.checked %}
+              {% if request == 'room_humidity' %}
+                I didn't find any {{ sensor_label }} humidity sensors in {{ room }}.
+              {% else %}
+                I didn't find any matching sensors labeled {{ sensor_label }}.
+              {% endif %}
+            {% elif result.found %}
+              {{ 'Humidity readings in ' ~ room if request == 'room_humidity' else descriptions[request] }}.
+              {{ result.found[:5] | join(', ') }}{{ ', and ' ~ (result.found | length - 5) ~ ' more' if result.found | length > 5 else '' }}.
+            {% elif result.checked == result.missing %}
+              None of the matching sensors has a reading available right now.
+            {% else %}
+              {% set clear = {
+                'windows': 'open windows', 'doors': 'open doors', 'moisture': 'water leaks',
+                'motion': 'motion', 'batteries': 'low batteries', 'offline': 'unavailable readings'
+              } %}
+              The monitored sensors report no {{ clear[request] }}.
+            {% endif %}
+            {% if 0 < result.missing < result.checked %}
+              {{ result.missing }} {{ 'reading is' if result.missing == 1 else 'readings are' }} unavailable.
+            {% endif %}
+          {% endif %}

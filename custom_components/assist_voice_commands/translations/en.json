@@ -1,0 +1,110 @@
+{
+  "title": "Assist Voice Commands",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up Assist Voice Commands",
+        "description": "Choose any entities you want Assist to use. You can change these settings later.",
+        "data": {
+          "weather_entity": "Weather",
+          "calendar_entity": "Calendar",
+          "shopping_entity": "Shopping list",
+          "sensor_label": "Label for sensors Assist can read",
+          "low_battery_percent": "Low battery threshold"
+        },
+        "data_description": {
+          "weather_entity": "Leave blank to use the default or first available weather entity.",
+          "sensor_label": "Apply this label directly to the sensors you want to include in voice replies."
+        }
+      },
+      "reconfigure": {
+        "title": "Change voice command settings",
+        "data": {
+          "weather_entity": "Weather",
+          "calendar_entity": "Calendar",
+          "shopping_entity": "Shopping list",
+          "sensor_label": "Label for sensors Assist can read",
+          "low_battery_percent": "Low battery threshold"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Assist Voice Commands is already set up."
+    }
+  },
+  "config_subentries": {
+    "command": {
+      "entry_type": "Voice command",
+      "initiate_flow": {
+        "user": "Add voice command",
+        "reconfigure": "Edit voice command"
+      },
+      "step": {
+        "user": {
+          "title": "Add a voice command",
+          "description": "Enter one phrase per line. Add a spoken reply, choose a script to run, or do both.",
+          "data": {
+            "name": "Command name",
+            "phrases": "Phrases",
+            "response": "Spoken reply",
+            "script": "Home Assistant script"
+          }
+        },
+        "reconfigure": {
+          "title": "Edit voice command",
+          "description": "Enter one phrase per line. Add a spoken reply, choose a script to run, or do both.",
+          "data": {
+            "name": "Command name",
+            "phrases": "Phrases",
+            "response": "Spoken reply",
+            "script": "Home Assistant script"
+          }
+        }
+      },
+      "error": {
+        "empty_name": "Enter a name for the request.",
+        "invalid_phrase": "Enter one plain sentence per line without punctuation at the end.",
+        "duplicate_phrase": "One of these phrases is already in this integration.",
+        "missing_action": "Enter a spoken reply or select a script."
+      }
+    },
+    "alias": {
+      "entry_type": "Phrase for a bundled request",
+      "initiate_flow": {
+        "user": "Add phrases to a bundled request",
+        "reconfigure": "Edit phrases"
+      },
+      "step": {
+        "user": {
+          "title": "Add phrases to a bundled request",
+          "description": "Enter one phrase per line. Keep the same wildcard name in braces as in the original phrase. For example, a spelling phrase needs the word wildcard.",
+          "data": {
+            "name": "Name for this set of phrases",
+            "preset": "Bundled request",
+            "phrases": "Additional phrases"
+          }
+        },
+        "reconfigure": {
+          "title": "Edit phrases",
+          "description": "Enter one phrase per line and retain the wildcard used by the bundled request.",
+          "data": {
+            "name": "Name for this set of phrases",
+            "preset": "Bundled request",
+            "phrases": "Additional phrases"
+          }
+        }
+      },
+      "error": {
+        "empty_name": "Enter a name for the request.",
+        "invalid_phrase": "Enter one plain sentence per line without punctuation at the end.",
+        "duplicate_phrase": "One of these phrases is already in this integration.",
+        "wrong_slots": "Every phrase must include the wildcard required by the bundled request."
+      }
+    }
+  },
+  "exceptions": {
+    "legacy_automations_active": {
+      "message": "The original Assist Voice Commands YAML automations are active. Disable or remove those automations before loading this integration."
+    }
+  }
+}
