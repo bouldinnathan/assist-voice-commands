@@ -1,0 +1,450 @@
+What is the weather right now
+What is the outside temperature
+What does it feel like outside
+What is the humidity outside
+How fast is the wind blowing
+Which way is the wind coming from
+How strong are the wind gusts
+How much cloud cover is there
+What is the outdoor air pressure
+What is the dew point outside
+What is the visibility outside
+What is the UV index
+What is the forecast for today
+What is the forecast for tomorrow
+How hot will it get today
+How cold will it get tomorrow
+What is the overnight forecast
+What is the weather tomorrow morning
+Give me the hourly forecast
+Give me the three day forecast
+What is today's low temperature
+What is tomorrow's high temperature
+What is the weather tomorrow afternoon
+Will it rain today
+How much precipitation is forecast tomorrow
+Will it get below freezing tonight
+What is the weather this evening
+What is the forecast for Saturday and Sunday
+When is the next hour with rain in the forecast
+What is the highest rain chance before school pickup
+Will it snow during my morning commute
+How much snow is forecast overnight
+How much rain fell here in the last 24 hours
+Give me the forecast at the lake cabin
+Which day looks driest for mowing
+Will winds exceed my awning limit today
+Is there a weather advisory for my county
+What is the local air quality index
+What is the pollen level today
+When will the UV index be highest today
+What is the water temperature at the lake
+Give me the local tide times for tomorrow
+When is the coolest part of tomorrow afternoon
+Will it rain tomorrow
+How much precipitation is forecast today
+Which hour tomorrow will be least humid
+When does the snow look likely to change to rain
+What time is it
+What is the date
+What date is it tomorrow
+What date was it yesterday
+What week number is it
+How many days are left in this month
+How long until midnight
+What day number of the year is it
+What date is a week from today
+How many days until the weekend
+What time is sunrise
+What time is sunset
+What time is dawn
+What time is dusk
+What time is solar noon
+Is the sun up
+How long until sunset
+What time are sunrise and sunset
+How many hours of daylight will we get tomorrow
+What time is it in Tokyo
+How long until sunrise
+How high is the sun
+Is the sun climbing or descending
+What date is next Monday
+What is the last day of this month
+Is it daylight at the cabin right now
+When does the time change here
+Spell accommodate
+Use the NATO alphabet to spell coffee
+How many letters are in Mississippi
+Define serendipity
+What part of speech is resilient
+What are synonyms for resilient
+What are antonyms for resilient
+Use hello in a sentence
+Is bright in the dictionary
+What are the different meanings of bright
+Look up aurora borealis on Wikipedia
+Find the Wikipedia article title for aurora borealis
+Give me the Wikipedia link for aurora borealis
+How do you pronounce epitome
+Does affect mean the same thing as effect
+What is the origin of the word robot
+How many syllables are in encyclopedia
+What rhymes with orange
+What is the past tense of arise
+What does I will be there soon mean in Spanish
+Set a timer for five minutes
+Set a timer for ten minutes called pasta
+How much time is left on the timer
+Pause my timer
+Resume my timer
+Add two minutes to my timer
+Remove one minute from the timer
+Cancel my timer
+Cancel all timers
+Turn off the kitchen lights in five minutes
+Start a home timer for five minutes
+How much time is left on my home timer
+Pause my home timer
+Resume my home timer
+Cancel my home timer
+Wake me up at seven tomorrow morning
+Remind me in an hour to move the laundry
+Remind me every Thursday evening to take out recycling
+Tell me what reminders are due today
+Snooze the morning alarm for ten minutes
+Start a home timer for thirty seconds
+Start a home timer for two hours
+How many timers are running in the kitchen
+What's on my calendar today
+What's on my calendar tomorrow
+What's on my calendar for the next seven days
+What's on my calendar this weekend
+What's my next calendar event
+What's my first event tomorrow
+How many events do I have today
+Do I have anything scheduled tomorrow
+Am I in a calendar event now
+What all day events do I have today
+What is left on my calendar today
+What's on my calendar this afternoon
+What's on my calendar this evening
+What's on my calendar next workweek
+Where is my next calendar event
+How long until my next calendar event
+Add the dentist appointment to my calendar for Friday at two
+What is the first free hour on my calendar tomorrow
+Read just my work meetings today
+Give me my morning briefing
+How many events do I have in the next seven days
+When is the next birthday on my calendar
+Add buy batteries to my to do list
+Read my task list
+Count my open tasks
+Check off buy batteries on my to do list
+Add milk to my shopping list
+Check off milk from my shopping list
+What's on my shopping list
+How many items are on my shopping list
+Add sunscreen to the travel packing list
+Read my errands list
+What tasks are overdue
+What tasks are due tomorrow
+Add renew the library books to my list for Friday
+Move replace the air filter to my weekend list
+Reopen the task buy batteries
+How many tasks did I finish today
+Remind me what I marked as urgent
+Add bread and eggs as separate shopping items
+Read my leaving home checklist
+Tell me which aisle items are still on the shopping list
+Clear the completed items from my shopping list
+Is the dishwasher running
+How long until the dishwasher finishes
+Tell me when the dishwasher finishes
+Is the washing machine done
+How long has the laundry been sitting in the washer
+Tell me when the dryer stops
+Is the refrigerator door open
+How warm is the freezer
+Has the freezer been above its temperature limit today
+How much water is left in the coffee machine
+Mark that I changed the refrigerator filter
+When did I last clean the coffee machine
+How many minutes should I add for the second tray
+Read the next step in my recipe
+How many servings are in tonight's meal plan
+What can I cook with the ingredients in my pantry
+How much bread is left in the freezer
+Put bananas on my shopping list if we are out
+Tell me when electricity is cheapest for a wash cycle
+Set the kitchen extractor to high
+Is the oven still on
+Turn on the kitchen lights
+Turn off the kitchen lights
+Set the brightness of the kitchen to fifty percent
+Set the lights in the kitchen to blue
+Turn on the coffee plug
+Turn off the coffee plug
+Are any kitchen lights on
+How many kitchen lights are on
+Which kitchen lights are on
+Set the kitchen lights to warm white
+Set the hallway lights to a gentle night level
+Light the path from the bedroom to the kitchen
+Turn off the lights except the porch
+Flash the hallway lamp twice
+Make the reading lamp a little brighter
+Turn off the holiday lights at bedtime
+Leave the stairs lit until everyone is upstairs
+How long has the porch light been on
+Turn off my desk monitors and leave the desk lamp on
+Restore the lighting from before movie night
+Fade out the living room lights over five minutes
+Activate the movie night scene
+Run the morning routine script
+Start my bedtime routine
+Set up the house for guests
+Start reading mode
+I'm leaving home
+I'm home
+Set the dining room for dinner
+Start quiet hours
+Turn on late night mode
+Set up a video call
+Get the house ready for movie credits
+Start a 25 minute focus session
+Take a five minute break from work
+Set the living room lights for a nap
+Make the room brighter for cleaning
+Turn on the guest bathroom night light
+Read my evening checklist out loud
+Walk me through the steps to close up for the night
+Reset the downstairs rooms after the party
+What is the temperature in the living room
+Set the bedroom temperature to 20 degrees
+Turn on the ceiling fan
+Turn off the ceiling fan
+Set the ceiling fan speed to fifty percent
+What is the humidity in living room
+Which room is warmest
+What's the difference between inside and outside temperature
+Is the heater running or just set to heat
+What temperature is the thermostat set to
+Set the house to away temperature
+Set the thermostat to cool until bedtime
+Restore my usual thermostat schedule
+Run the bathroom fan for ten minutes
+Set the fan to a quiet speed
+What is the bedroom carbon dioxide reading
+Is the air purifier filter due for replacement
+Set the air purifier to sleep mode
+Is the dehumidifier water tank full
+Which rooms are above my humidity limit
+Is the thermostat schedule on hold
+Open the curtains in the living room
+Close the curtains in the living room
+Set the living room curtains to fifty percent
+How far open are the bedroom blinds
+Open the kitchen blinds a little
+Set the office blinds to block glare
+Close the south-facing blinds
+Open all the upstairs roller shades
+Tilt the dining room slats halfway
+Raise the patio awning
+Retract the awning when the wind picks up
+Close the sunny side blinds until sunset
+Lower the blackout shade for a nap
+Are any skylights open
+Give the living room privacy
+Open the shades in rooms that are occupied
+Lower the projector screen
+Raise the bedroom shades halfway after sunrise tomorrow
+Close the nursery shade without changing the lights
+Return the shades to their normal schedule
+Stop the bedroom shade where it is
+Is the garage door open
+Which window sensors are open
+Which door sensors are open
+Are my leak sensors detecting water
+Which motion sensors are active
+Is the front door locked
+How long has the garage door been open
+Was the back door opened after bedtime
+Is the sliding door open while the heat is running
+Which floor has a window open
+What was the last door that opened
+Is the water shutoff valve open
+Which room is reporting a leak
+Did the sump pump run overnight
+When did the basement motion sensor last detect motion
+Is anyone in the living room right now
+Is the mailbox flag up
+Was a package detected on the porch today
+Are the exterior doors closed for the night
+Close the garage door after I leave the driveway
+Pause the music in the living room
+Resume the music in the living room
+Set the living room volume to thirty percent
+Mute the TV
+Skip to the next track in the kitchen
+Go back to the previous track in the office
+Unmute the living room TV
+What song is playing in the kitchen
+Play the audiobook I was listening to yesterday
+Play my cooking playlist in the kitchen
+Play the local news station on the bedroom speaker
+Play rain sounds in the nursery
+Pause the bedroom speaker in twenty minutes
+Continue my podcast on the office speaker
+Play the same music in the kitchen and dining room
+Set the TV to the game console input
+Enable subtitles on the living room TV
+Quit the photo slideshow
+Restart the current track
+Set the downstairs speakers to a comfortable evening volume
+Play the lunch announcement on the office speaker
+Broadcast that the car is ready
+Play the visitor announcement on the upstairs speakers
+Tell the garage speaker to announce that the door is open
+Read the house status on this speaker
+Flash the living room lights when the timer ends
+Show a message on the hallway display when the washer is done
+Notify my phone when the vacuum gets stuck
+Send me a copy of the shopping list
+Send my next appointment details to my phone
+Tell me what Home Assistant alerts are active
+Quiet household announcements for an hour
+Restore household notifications
+Let me know when the mailbox opens today
+Alert me if the fridge door is left open
+Notify me if the washing machine still hasn't finished by nine
+Send a button to my phone so I can confirm the guest lights
+Show a porch camera snapshot on my tablet
+Play the doorbell chime inside
+Ring my phone so I can find it
+Tell me when the doorbell rings while I am in the workshop
+Start rover
+Return rover to base
+Vacuum only the kitchen
+Pause the robot vacuum
+Resume the cleaning run
+Vacuum the entryway twice
+Skip the guest room on today's cleaning run
+Has the vacuum cleaned the kitchen today
+What is the robot vacuum's battery level
+How much space is left in the vacuum dustbin
+When was the vacuum brush last replaced
+Tell me when the vacuum has docked
+Run the vacuum after the last person leaves
+What is the air purifier filter life
+Log that I replaced the furnace filter
+When is the next furnace filter change due
+How long has the water softener been running this cycle
+What is the current water heater temperature
+Is the printer out of paper
+Which maintenance tasks are due this month
+When did the robot vacuum last report an error
+How much power is the house using right now
+How much electricity have we used today
+How much electricity did we draw from the grid today
+How much energy went back to the grid today
+How much solar power are we generating right now
+How much solar energy did we produce today
+Are we running on solar or drawing power from the grid
+How full is the home battery
+Is the home battery charging or discharging
+When is the next off-peak power period
+How much power is the desk setup using
+Which of my monitored appliances is using the most power
+Compare today's electricity use with yesterday
+How much gas have we used this month
+How much water has the house used today
+Is the car plugged in
+What is the car's battery percentage
+How long until the car reaches its charging target
+Pause car charging until off-peak hours
+Which devices have low batteries
+How much electricity did the car use on its last charge
+How dry is the front garden soil
+How warm is the raised bed soil
+Is the garden due for watering
+When did the back garden last get watered
+What is the next watering time
+Run the vegetable bed drip line for five minutes
+Stop irrigation for every zone
+Skip tonight's watering
+Pause watering while we have a rain delay
+Which irrigation zones are running right now
+How much water does the rain barrel have
+Is the greenhouse warmer than my target
+Open the greenhouse vent to its normal daytime position
+Tell me when the greenhouse cools down enough to close the vent
+What is the pool water temperature
+Is the pool circulation pump running
+When did the irrigation valve last report a fault
+How much water did we use in the garden this week
+Warn me if a watering zone stays on past its limit
+When is the next frost risk for the seedlings
+Switch the garden to its winter watering schedule
+How long would it take to drive to work now
+How much longer is my commute than usual
+What time should I leave for my next appointment
+When is the next scheduled bus downtown
+Is my usual train running late
+Is the bus running on a weekend timetable today
+Is there a traffic delay on my school route
+How long will it take me to walk to the train station
+Give me tomorrow morning's commute briefing
+Read the departure board for my saved flight
+Has my saved flight changed gates
+Where did I park the car
+Is my phone currently in the home zone
+Is everyone in the household home
+Tell me when a household member reaches the home zone
+Which recycling bin goes out this week
+When is the next city holiday
+Is the library open right now
+When does the farmers' market open next
+Do I have enough time to catch the next bus on foot
+Which monitored sensors are unavailable
+Read the sensor named Basement Humidity
+Is the upstairs access point reporting online
+How many connected devices are on the guest network
+How long has the internet been down
+When was the last speed test
+What is the latest internet download speed
+How many backups have run this week
+When was my last successful Home Assistant backup
+Are there any pending Home Assistant updates
+What Home Assistant version is running
+How much free storage does Home Assistant have
+What is the current CPU temperature
+Which device last joined the Zigbee network
+Is the Zigbee coordinator reporting online
+Has any sensor stopped sending new readings for more than a day
+Which battery sensors report below twenty percent
+How long since the living room speaker last connected
+Which requests can I use with this voice assistant
+Tell me which garage automation ran most recently
+How many devices have firmware updates available
+What is fifteen percent of forty eight dollars
+Split seventy five dollars between three people
+How many milliliters are in two US cups
+Convert 350 degrees Fahrenheit to Celsius
+How many tablespoons are in a quarter cup
+What is nine times seven
+Halve a recipe that calls for three cups of flour
+Scale a four serving recipe to six servings
+How long will a ten kilometer walk take at five kilometers per hour
+How far is the Earth from the Moon on average
+What happened on this day in history
+What is the current phase of the Moon
+When is the next full moon
+What was the result of the last game for my favorite team
+When does my favorite team play next
+Read the top local news headlines
+Give me the latest episode of my favorite science podcast
+Give me a five question geography quiz
+Read this week's library book due dates
+What song should we practice next from my playlist
+What is the difference in time between here and London

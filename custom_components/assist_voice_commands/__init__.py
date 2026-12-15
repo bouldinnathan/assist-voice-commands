@@ -21,7 +21,13 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.script import SCRIPT_MODE_PARALLEL, Script
 from homeassistant.helpers.template import Template
 
-from .catalog import Catalog, async_load_catalog
+from .catalog import (
+    Catalog,
+    async_load_catalog,
+    normalize_sentence,
+    spoken_slots,
+    with_polite_wording,
+)
 from .const import DOMAIN, SETTINGS, SUBENTRY_ALIAS, SUBENTRY_COMMAND
 
 _LOGGER = logging.getLogger(__name__)
@@ -33,6 +39,7 @@ class Runtime:
 
     removers: list[Callable[[], None]] = field(default_factory=list)
     scripts: list[Script] = field(default_factory=list)
+    custom_sentences: set[str] = field(default_factory=set)
     active: bool = True
 
     async def async_unload(self) -> None:
@@ -97,7 +104,14 @@ async def async_setup_entry(hass: HomeAssistant, entry: AssistVoiceConfigEntry) 
         else:
             _LOGGER.warning("Preset for voice alias %s is unavailable", subentry.title)
 
-    runtime = Runtime()
+    custom_commands = entry.get_subentries_of_type(SUBENTRY_COMMAND)
+    runtime = Runtime(
+        custom_sentences={
+            normalize_sentence(phrase)
+            for subentry in custom_commands
+            for phrase in subentry.data["phrases"]
+        }
+    )
     agent_manager = get_agent_manager(hass)
     try:
         for group in catalog.groups:
@@ -106,7 +120,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: AssistVoiceConfigEntry) 
             for preset in catalog.for_group(group):
                 runtime.removers.append(
                     agent_manager.register_trigger(
-                        sentences=[*preset.sentences, *aliases.get(preset.key, ())],
+                        sentences=with_polite_wording(
+                            (*preset.sentences, *aliases.get(preset.key, ()))
+                        ),
                         trigger_callback=partial(
                             _async_run_request,
                             hass,
@@ -118,7 +134,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: AssistVoiceConfigEntry) 
                     )
                 )
 
-        for subentry in entry.get_subentries_of_type(SUBENTRY_COMMAND):
+        for subentry in custom_commands:
             runtime.removers.append(
                 agent_manager.register_trigger(
                     sentences=list(subentry.data["phrases"]),
@@ -194,10 +210,9 @@ async def _async_run_request(
     result: RecognizeResult,
 ) -> str | None:
     """Run the bundled script with the values captured by Assist."""
-    slots = {
-        name: entity.value.strip() if isinstance(entity.value, str) else entity.value
-        for name, entity in result.entities.items()
-    }
+    if normalize_sentence(user_input.text) in runtime.custom_sentences:
+        return None
+    slots = spoken_slots(result)
     variables = {"trigger": {"id": request_id, "slots": slots}}
     try:
         if lookup is not None:

@@ -3,7 +3,6 @@
 from typing import Any
 
 import probatio
-from hassil.util import normalize_text, remove_punctuation
 from homeassistant.components.conversation.trigger import TRIGGER_SCHEMA
 from homeassistant.config_entries import (
     ConfigEntry,
@@ -21,7 +20,13 @@ from homeassistant.helpers.selector import (
     TextSelector,
 )
 
-from .catalog import SENTENCE_SLOT_PATTERN, SLOT_PATTERN, Catalog, async_load_catalog
+from .catalog import (
+    SENTENCE_SLOT_PATTERN,
+    SLOT_PATTERN,
+    Catalog,
+    async_load_catalog,
+    normalize_sentence,
+)
 from .const import DOMAIN, SETTINGS, SUBENTRY_ALIAS, SUBENTRY_COMMAND, TITLE
 
 SETTINGS_SCHEMA = probatio.Schema(
@@ -225,4 +230,4 @@ class VoiceRequestFlow(ConfigSubentryFlow):
 def _phrase_key(text: str) -> str:
     """Normalize phrase matching for duplicate detection."""
     text = SENTENCE_SLOT_PATTERN.sub(r"{\1}", text)
-    return normalize_text(remove_punctuation(text)).casefold()
+    return normalize_sentence(text)

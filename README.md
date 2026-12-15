@@ -2,21 +2,25 @@
 
 Add 101 ready-to-use English voice requests to Home Assistant Assist, then add your own from the integration page. The catalog below also includes 40 built-in requests, for 141 requests with three examples each.
 
+The bundled requests accept more wording than the examples below. Try asking in your own words or adding “please,” “could you please,” or “would you.” For example, “Could you please show me what's on my calendar today?” and “Look up the definition of resilient for me” both work.
+
+For more ideas, see the [450-command catalog](VOICE_COMMAND_IDEAS.md) or copy phrases from the [plain-text list](VOICE_COMMAND_IDEAS.txt).
+
 ## Install the integration
 
 ### Install from a ZIP
 
-Extract `assist-voice-commands-1.1.0.zip` into the Home Assistant configuration folder, the folder containing `configuration.yaml`. The archive puts the integration in `custom_components/assist_voice_commands`. In the Home Assistant terminal, run this command from the directory containing the ZIP.
+Extract `assist-voice-commands-1.2.0.zip` into the Home Assistant configuration folder, the folder containing `configuration.yaml`. The archive puts the integration in `custom_components/assist_voice_commands`. In the Home Assistant terminal, run this command from the directory containing the ZIP.
 
 ```bash
-unzip assist-voice-commands-1.1.0.zip -d /config
+unzip assist-voice-commands-1.2.0.zip -d /config
 ```
 
 Restart Home Assistant. Open **Settings → Devices & services → Add integration**, search for **Assist Voice Commands**, and select the entities you want to use. You can change these later using **Reconfigure**. The integration uses the standard Home Assistant Assist pipeline. [Custom integration installation](https://www.home-assistant.io/integrations/marketplace/)
 
 ### Install from Home Assistant Marketplace
 
-If you host this repository on GitHub, go to **Settings → Marketplace → Add from link** and enter the public repository URL. Select **Integration** as the category and install **Assist Voice Commands**. Restart Home Assistant, then add and configure the integration under **Devices & services**. [Marketplace repository requirements](https://contributors.home-assistant.io/marketplace/reference/repository-structure/)
+Go to **Settings → Marketplace → Add from link** and paste `https://github.com/bouldinnathan/assist-voice-commands`. Select **Integration** as the category and install **Assist Voice Commands**. Restart Home Assistant, then add and configure the integration under **Devices & services**. [Marketplace repository requirements](https://contributors.home-assistant.io/marketplace/reference/repository-structure/)
 
 ### Switch from the original YAML package
 
