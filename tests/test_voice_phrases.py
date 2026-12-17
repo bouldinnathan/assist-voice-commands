@@ -97,6 +97,43 @@ class VoicePhraseTests(TestCase):
             with self.subTest(phrase=phrase):
                 self.assert_single_request(phrase, preset, slots)
 
+    def test_everyday_questions(self):
+        examples = (
+            (
+                "Do I need an umbrella tomorrow?",
+                "weather_forecast.tomorrow_precipitation",
+                {},
+            ),
+            ("When will it rain next?", "weather_forecast.next_rain", {}),
+            ("What am I doing tomorrow morning?", "calendar.tomorrow_morning", {}),
+            ("What's due tomorrow?", "shopping.task_due_tomorrow", {}),
+            (
+                "Is milk already on my shopping list?",
+                "shopping.contains",
+                {"item": "milk"},
+            ),
+            (
+                "Is buy batteries on my task list?",
+                "shopping.task_contains",
+                {"item": "buy batteries"},
+            ),
+            ("How do you spell the name Julia?", "spelling.spell", {"word": "Julia"}),
+            (
+                "What time will it be in twenty minutes?",
+                "date.minutes_ahead",
+                {"minutes": 20},
+            ),
+            ("How many tablespoons are in half a cup?", "conversions.half", {}),
+            (
+                "Convert 350 degrees Fahrenheit to Celsius",
+                "conversions.fahrenheit",
+                {"degrees": 350},
+            ),
+        )
+        for phrase, preset, slots in examples:
+            with self.subTest(phrase=phrase):
+                self.assert_single_request(phrase, preset, slots)
+
     def assert_single_request(self, phrase, preset, slots):
         results = list(recognize_all(phrase, self.intents))
         self.assertEqual(

@@ -191,8 +191,8 @@ Home Assistant's voice and integration guides informed the device examples. Appl
 | 147 | `How many items are on my shopping list` | Assist Voice Commands |
 | 148 | `Add sunscreen to the travel packing list` | Named to-do list exposed to Assist |
 | 149 | `Read my errands list` | Named list read automation |
-| 150 | `What tasks are overdue` | To-do provider with due dates |
-| 151 | `What tasks are due tomorrow` | To-do due-date filter |
+| 150 | `What tasks are overdue` | Assist Voice Commands with task due dates |
+| 151 | `What tasks are due tomorrow` | Assist Voice Commands with task due dates |
 | 152 | `Add renew the library books to my list for Friday` | To-do provider supporting due dates |
 | 153 | `Move replace the air filter to my weekend list` | Task move script |
 | 154 | `Reopen the task buy batteries` | Task update script |
@@ -544,8 +544,8 @@ Home Assistant's voice and integration guides informed the device examples. Appl
 | 430 | `What is fifteen percent of forty eight dollars` | Calculator script |
 | 431 | `Split seventy five dollars between three people` | Calculator script |
 | 432 | `How many milliliters are in two US cups` | Unit converter |
-| 433 | `Convert 350 degrees Fahrenheit to Celsius` | Unit converter |
-| 434 | `How many tablespoons are in a quarter cup` | Cooking unit converter |
+| 433 | `Convert 350 degrees Fahrenheit to Celsius` | Assist Voice Commands |
+| 434 | `How many tablespoons are in a quarter cup` | Assist Voice Commands |
 | 435 | `What is nine times seven` | Calculator script |
 | 436 | `Halve a recipe that calls for three cups of flour` | Recipe scaling calculator |
 | 437 | `Scale a four serving recipe to six servings` | Recipe scaling calculator |

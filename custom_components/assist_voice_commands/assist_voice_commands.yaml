@@ -43,6 +43,8 @@ automation:
           - "how are the conditions outside [right now]"
           - "what are the (current|present) outdoor weather conditions"
           - "weather now"
+          - "(what's|what is) the weather [like] [outside]"
+          - "how's the weather [looking] [right now]"
       - id: temperature
         trigger: conversation
         alias: "Outdoor temperature"
@@ -55,6 +57,8 @@ automation:
           - "(tell|give) me the (current|outside|outdoor) temperature"
           - "how many degrees is it outdoors [right now]"
           - "outside (temperature|temp)"
+          - "(what's|what is) the (outside|outdoor) temp"
+          - "how many degrees is it out [there]"
       - id: apparent_temperature
         trigger: conversation
         alias: "Feels-like temperature"
@@ -67,6 +71,8 @@ automation:
           - "(tell|give) me [the] (feels like|apparent) temperature [outside]"
           - "what temperature does it feel like [outside] [right now]"
           - "feels like (temperature|temp) outside"
+          - "how does it feel out [there]"
+          - "what's it feel like (outside|out there)"
       - id: humidity
         trigger: conversation
         alias: "Outdoor humidity"
@@ -79,6 +85,8 @@ automation:
           - "(tell|give) me the [relative] humidity (outside|outdoors) [right now]"
           - "(what is|what's) the [relative] humidity [level] outdoors"
           - "outdoor humidity"
+          - "how muggy is it (outside|out there)"
+          - "(what's|what is) the humidity outside [right now]"
       - id: wind_speed
         trigger: conversation
         alias: "Wind speed"
@@ -91,6 +99,8 @@ automation:
           - "(tell|give) me [the] [current] wind speed"
           - "how windy is it (outside|outdoors) [right now]"
           - "wind speed"
+          - "how windy is it [outside]"
+          - "how hard is the wind blowing [out there]"
       - id: wind_bearing
         trigger: conversation
         alias: "Wind direction"
@@ -103,6 +113,8 @@ automation:
           - "which (direction|way) is the wind blowing from"
           - "where does the wind come from right now"
           - "wind direction"
+          - "which way is the wind coming from [right now]"
+          - "where's the wind coming from"
       - id: wind_gust_speed
         trigger: conversation
         alias: "Wind gusts"
@@ -115,6 +127,8 @@ automation:
           - "(tell|give) me the [current] gust speed"
           - "what are the wind gusts (right now|at the moment)"
           - "wind gusts"
+          - "how hard is the wind gusting"
+          - "what speed are the gusts reaching"
       - id: cloud_coverage
         trigger: conversation
         alias: "Cloud cover"
@@ -127,6 +141,8 @@ automation:
           - "(tell|give) me [the] [current] cloud coverage"
           - "how much of the sky is covered [by clouds]"
           - "cloud cover"
+          - "are there many clouds [outside]"
+          - "how much of the sky is cloudy"
       - id: pressure
         trigger: conversation
         alias: "Air pressure"
@@ -139,6 +155,8 @@ automation:
           - "read the (barometer|outdoor air pressure)"
           - "what is the air pressure (outside|outdoors) [right now]"
           - "barometric pressure"
+          - "what's the barometer reading"
+          - "what's the air pressure [right now]"
       - id: dew_point
         trigger: conversation
         alias: "Dew point"
@@ -151,6 +169,8 @@ automation:
           - "(tell|give) me the dew point (outside|outdoors) [right now]"
           - "what dew point is being reported right now"
           - "outside dew point"
+          - "what's the dew point [outside]"
+          - "(check|read) the dew point"
       - id: visibility
         trigger: conversation
         alias: "Visibility"
@@ -163,6 +183,8 @@ automation:
           - "(tell|give) me [the] [current] visibility (outside|outdoors)"
           - "what is the (visibility distance|current visibility) outdoors"
           - "outside visibility"
+          - "how far can i see outside"
+          - "what's the visibility like outside"
       - id: uv_index
         trigger: conversation
         alias: "UV index"
@@ -175,6 +197,8 @@ automation:
           - "(tell|give) me the [current] UV [index] reading"
           - "how high is the ultraviolet index [right now]"
           - "UV index"
+          - "what's the UV like today"
+          - "how strong are the UV rays [right now]"
     actions:
       - set_conversation_response: >-
           {% set metric = trigger.id %}
@@ -236,6 +260,8 @@ automation:
           - "(read|summarize) [the] [weather] forecast for today"
           - "how is today's weather looking"
           - "weather today"
+          - "(what's|what is) the weather [going to be] [like] today"
+          - "how's the weather looking [for] today"
       - id: today_high
         trigger: conversation
         alias: "Today's high"
@@ -248,6 +274,8 @@ automation:
           - "how warm will it get today"
           - "what will today's highest temperature be"
           - "today's high"
+          - "how hot (is it going to|will it) get today"
+          - "what's the high [for] today"
       - id: today_low
         trigger: conversation
         alias: "Today's low"
@@ -260,6 +288,8 @@ automation:
           - "what will today's lowest temperature be"
           - "how chilly will it get today"
           - "today's low"
+          - "how low will the temperature go today"
+          - "what's the low [for] today"
       - id: today_precipitation
         trigger: conversation
         alias: "Today's chance of precipitation"
@@ -272,6 +302,8 @@ automation:
           - "(what is|what's) the rain chance [for] today"
           - "is (rain|precipitation) likely today"
           - "today's (rain|precipitation) chance"
+          - "(do i|will i) need an umbrella [today]"
+          - "(is it going to|is it supposed to) rain [today]"
       - id: tomorrow_summary
         trigger: conversation
         alias: "Tomorrow's forecast"
@@ -284,6 +316,8 @@ automation:
           - "(read|summarize) [the] [weather] forecast for tomorrow"
           - "how is tomorrow's weather looking"
           - "weather tomorrow"
+          - "(what's|what is) the weather [going to be] [like] tomorrow"
+          - "how's the weather looking [for] tomorrow"
       - id: tomorrow_high
         trigger: conversation
         alias: "Tomorrow's high"
@@ -296,6 +330,8 @@ automation:
           - "how warm will it get tomorrow"
           - "what will tomorrow's highest temperature be"
           - "tomorrow's high"
+          - "how hot (is it going to|will it) get tomorrow"
+          - "what's the high [for] tomorrow"
       - id: tomorrow_low
         trigger: conversation
         alias: "Tomorrow's low"
@@ -308,6 +344,8 @@ automation:
           - "what will tomorrow's lowest temperature be"
           - "how chilly will it get tomorrow"
           - "tomorrow's low"
+          - "how low will the temperature go tomorrow"
+          - "what's the low [for] tomorrow"
       - id: tomorrow_precipitation
         trigger: conversation
         alias: "Tomorrow's chance of precipitation"
@@ -320,6 +358,8 @@ automation:
           - "(what is|what's) the rain chance [for] tomorrow"
           - "is (rain|precipitation) likely tomorrow"
           - "tomorrow's (rain|precipitation) chance"
+          - "(do i|will i) need an umbrella tomorrow"
+          - "(is it going to|is it supposed to) rain tomorrow"
       - id: hourly
         trigger: conversation
         alias: "Next three forecast hours"
@@ -332,6 +372,8 @@ automation:
           - "how is the weather looking over the next few hours"
           - "give me [the] next (three|3) hours of weather"
           - "hourly weather"
+          - "what's the weather like for the next few hours"
+          - "give me an hour by hour forecast"
       - id: three_day
         trigger: conversation
         alias: "Three-day outlook"
@@ -344,6 +386,8 @@ automation:
           - "how is the weather looking over the next (three|3) days"
           - "summarize the weather for the next (three|3) days"
           - "(three day|three-day|3 day|3-day) outlook"
+          - "what's the weather like for the next (three|3) days"
+          - "how's the weather looking for the next few days"
       - id: evening
         trigger: conversation
         alias: "This evening's forecast"
@@ -356,6 +400,8 @@ automation:
           - "how is the weather looking for this evening"
           - "what will the weather be like this evening"
           - "evening forecast"
+          - "what's the weather like this evening"
+          - "how's the weather looking this evening"
       - id: overnight
         trigger: conversation
         alias: "Tonight's overnight forecast"
@@ -368,6 +414,8 @@ automation:
           - "how is the weather looking (overnight|tonight)"
           - "what will the weather be like tonight"
           - "overnight weather"
+          - "what's the weather [going to be] like tonight"
+          - "how's the weather looking overnight"
       - id: morning_tomorrow
         trigger: conversation
         alias: "Tomorrow morning's forecast"
@@ -380,6 +428,8 @@ automation:
           - "how is tomorrow morning looking for weather"
           - "what will the weather be like tomorrow morning"
           - "tomorrow morning weather"
+          - "what's the weather [going to be] like tomorrow morning"
+          - "how's the weather looking tomorrow morning"
       - id: afternoon_tomorrow
         trigger: conversation
         alias: "Tomorrow afternoon's forecast"
@@ -392,6 +442,8 @@ automation:
           - "how is tomorrow afternoon looking for weather"
           - "what will the weather be like tomorrow afternoon"
           - "tomorrow afternoon weather"
+          - "what's the weather [going to be] like tomorrow afternoon"
+          - "how's the weather looking tomorrow afternoon"
       - id: today_amount
         trigger: conversation
         alias: "Today's expected precipitation amount"
@@ -404,6 +456,8 @@ automation:
           - "(what is|what's) today's forecast (rainfall|precipitation) amount"
           - "what rain total is expected today"
           - "today's rainfall forecast"
+          - "how much rain are we getting today"
+          - "how much rain is expected today"
       - id: tomorrow_amount
         trigger: conversation
         alias: "Tomorrow's expected precipitation amount"
@@ -416,6 +470,8 @@ automation:
           - "(what is|what's) tomorrow's forecast (rainfall|precipitation) amount"
           - "what rain total is expected tomorrow"
           - "tomorrow's rainfall forecast"
+          - "how much rain are we getting tomorrow"
+          - "how much rain is expected tomorrow"
       - id: overnight_freeze
         trigger: conversation
         alias: "Overnight freezing temperatures"
@@ -428,9 +484,24 @@ automation:
           - "are temperatures expected to hit freezing (tonight|overnight)"
           - "will the temperature drop to freezing overnight"
           - "overnight freeze forecast"
+          - "will it get down to freezing tonight"
+          - "is there a freeze in the forecast tonight"
+      - id: next_rain
+        trigger: conversation
+        alias: "Next rainy hour in the forecast"
+        command:
+          - "when will it rain next"
+          - "what time is it going to rain"
+          - "when (will it|is it going to) rain next"
+          - "when should I expect rain"
+          - "when (is it going to|will it) (start raining|rain)"
+          - "(what time|when) is rain expected"
+          - "when's the next (rain|shower)"
+          - "how soon is rain in the forecast"
+          - "next rainy hour"
     actions:
       - variables:
-          forecast_type: "{{ 'hourly' if trigger.id == 'hourly' or trigger.id in hourly_periods else 'daily' }}"
+          forecast_type: "{{ 'hourly' if trigger.id in ['hourly', 'next_rain'] or trigger.id in hourly_periods else 'daily' }}"
           # Home Assistant's weather forecast feature flags: daily = 1, hourly = 2.
           forecast_feature: "{{ 2 if forecast_type == 'hourly' else 1 }}"
           features: "{{ state_attr(weather_entity, 'supported_features') | int(0) }}"
@@ -483,7 +554,17 @@ automation:
               {% endif %}
             {% endif %}
           {% endfor %}
-          {% if trigger.id == 'overnight_freeze' %}
+          {% if trigger.id == 'next_rain' %}
+            {% set hours = collected.entries | selectattr('data.condition', 'defined') | list %}
+            {% set rainy = hours | selectattr('data.condition', 'in', ['rainy', 'pouring', 'lightning-rainy']) | first | default(none) %}
+            {% if rainy %}
+              The first rainy hour in the forecast is {{ rainy.when.strftime('%A, %B %-d at %-I:%M %p') }}.
+            {% elif hours %}
+              The hourly forecast shows no rain through {{ hours[-1].when.strftime('%A at %-I:%M %p') }}.
+            {% else %}
+              I don't have hourly weather conditions to check for rain.
+            {% endif %}
+          {% elif trigger.id == 'overnight_freeze' %}
             {% set temperatures = collected.entries | map(attribute='data.temperature', default=none)
                  | select('number') | list %}
             {% set freezing = {'°F': 32, '°C': 0, 'K': 273.15}.get(unit) %}
@@ -563,6 +644,8 @@ automation:
           - "(what is|what's) the [next] sunrise time [here]"
           - "at what time will the sun rise"
           - "sunrise time"
+          - "when's sunrise [here]"
+          - "what time does the sun come up [next]"
       - id: sunset
         trigger: conversation
         alias: "Next sunset"
@@ -575,6 +658,8 @@ automation:
           - "(what is|what's) the [next] sunset time [here]"
           - "at what time will the sun set"
           - "sunset time"
+          - "when's sunset [here]"
+          - "what time does the sun go down [next]"
       - id: dawn
         trigger: conversation
         alias: "Next dawn"
@@ -587,6 +672,8 @@ automation:
           - "(what is|what's) the time of [the] next dawn"
           - "at what time does morning twilight start"
           - "dawn time"
+          - "when will it start getting light"
+          - "what time is first light"
       - id: dusk
         trigger: conversation
         alias: "Next dusk"
@@ -599,6 +686,8 @@ automation:
           - "(what is|what's) the time of [the] next dusk"
           - "at what time does evening twilight finish"
           - "dusk time"
+          - "when will it get dark"
+          - "what time does it get dark [here]"
       - id: solar_noon
         trigger: conversation
         alias: "Next solar noon"
@@ -611,6 +700,8 @@ automation:
           - "(what is|what's) the [next] solar noon time"
           - "when will the sun reach its peak [in the sky]"
           - "solar noon time"
+          - "when will the sun be at its highest"
+          - "what time does the sun reach its peak"
       - id: sun_up
         trigger: conversation
         alias: "Whether the sun is up"
@@ -623,6 +714,8 @@ automation:
           - "let me know if the sun is [still] up"
           - "is it daylight right now [outside]"
           - "sun up [now]"
+          - "is it still light outside"
+          - "has the sun gone down [yet]"
       - id: until_sunrise
         trigger: conversation
         alias: "Time until sunrise"
@@ -635,6 +728,8 @@ automation:
           - "how many minutes until [the next] sunrise"
           - "what's the countdown to [the next] sunrise"
           - "time until sunrise"
+          - "how much longer before the sun comes up"
+          - "how far away is sunrise"
       - id: until_sunset
         trigger: conversation
         alias: "Time until sunset"
@@ -647,6 +742,8 @@ automation:
           - "how many minutes until [the next] sunset"
           - "what's the countdown to [the next] sunset"
           - "time until sunset"
+          - "how much longer before the sun goes down"
+          - "how far away is sunset"
       - id: sunrise_and_sunset
         trigger: conversation
         alias: "Both sunrise and sunset times"
@@ -659,6 +756,8 @@ automation:
           - "(what are|what're) the [next] sunrise and sunset times"
           - "when does the sun come up and go down"
           - "sunrise and sunset times"
+          - "give me both sunrise and sunset"
+          - "what time does the sun come up and go down"
       - id: sun_elevation
         trigger: conversation
         alias: "Sun elevation above or below the horizon"
@@ -671,6 +770,8 @@ automation:
           - "(what is|what's) the current solar elevation"
           - "where is the sun relative to the horizon"
           - "current sun elevation"
+          - "what's the angle of the sun right now"
+          - "check the elevation of the sun"
       - id: sun_direction
         trigger: conversation
         alias: "Whether the sun is climbing or descending"
@@ -683,6 +784,8 @@ automation:
           - "is the sun (getting higher or lower|moving up or down) [in the sky]"
           - "is the sun's elevation (going up or down|increasing or decreasing)"
           - "sun rising or falling"
+          - "is the sun still climbing"
+          - "is the sun on its way down"
     actions:
       - set_conversation_response: >-
           {% macro local_time(upcoming) -%}
@@ -753,6 +856,8 @@ automation:
           - "(give|read) me today's (calendar|agenda|schedule)"
           - "(what is|what's) on [my] calendar for today"
           - "today's (calendar|agenda|schedule)"
+          - "(what's|what is) (on my plate|on the agenda|happening) today"
+          - "what (have i got|do i have) (going on|planned) today"
       - id: tomorrow_agenda
         trigger: conversation
         alias: "Tomorrow's agenda"
@@ -765,6 +870,8 @@ automation:
           - "(give|read) me tomorrow's (calendar|agenda|schedule)"
           - "(what is|what's) on [my] calendar for tomorrow"
           - "tomorrow's (calendar|agenda|schedule)"
+          - "(what's|what is) (on my plate|on the agenda|happening) tomorrow"
+          - "what (have i got|do i have) (going on|planned) tomorrow"
       - id: seven_day_agenda
         trigger: conversation
         alias: "Next seven days"
@@ -777,6 +884,8 @@ automation:
           - "(read|summarize) my calendar for the coming week"
           - "what do i have planned in the next (seven|7) days"
           - "calendar for the next (seven|7) days"
+          - "walk me through my next (seven|7) days"
+          - "what's coming up on my calendar over the next week"
       - id: weekend_agenda
         trigger: conversation
         alias: "Weekend agenda"
@@ -789,6 +898,8 @@ automation:
           - "(give|read) me my [upcoming] weekend schedule"
           - "what plans do i have [for] this weekend"
           - "weekend (calendar|schedule)"
+          - "what have i got going on this weekend"
+          - "do i have any plans this weekend"
       - id: next_event
         trigger: conversation
         alias: "Next upcoming event"
@@ -801,6 +912,8 @@ automation:
           - "what is coming up next on [my] calendar"
           - "when does my next (event|appointment) begin"
           - "next (appointment|calendar event)"
+          - "what's (coming up|up) next [on my calendar]"
+          - "when's my next (appointment|meeting|event)"
       - id: first_tomorrow
         trigger: conversation
         alias: "First event tomorrow"
@@ -813,6 +926,8 @@ automation:
           - "what do i have scheduled first tomorrow"
           - "when is my first (event|appointment) tomorrow"
           - "first (event|appointment) tomorrow"
+          - "what do i have first tomorrow"
+          - "when does my day start tomorrow"
       - id: today_count
         trigger: conversation
         alias: "Number of events today"
@@ -825,6 +940,8 @@ automation:
           - "how many items are on [my] calendar today"
           - "what's today's calendar event count"
           - "today's calendar event count"
+          - "how many things are on my calendar today"
+          - "how many events have i got today"
       - id: tomorrow_busy
         trigger: conversation
         alias: "Whether tomorrow has events"
@@ -837,6 +954,8 @@ automation:
           - "(tell|let) me know if i have anything on the calendar tomorrow"
           - "have i got anything planned [for] tomorrow"
           - "anything on tomorrow's calendar"
+          - "am i free tomorrow"
+          - "do i have anything going on tomorrow"
       - id: seven_day_count
         trigger: conversation
         alias: "Number of events in the next seven days"
@@ -849,6 +968,8 @@ automation:
           - "how many things are on [my] calendar over the coming week"
           - "how many events are scheduled for the next (seven|7) days"
           - "calendar count for the next week"
+          - "how many things are on my calendar for the next week"
+          - "count my events for the coming seven days"
       - id: now_event
         trigger: conversation
         alias: "Events happening now"
@@ -861,6 +982,8 @@ automation:
           - "(tell|show) me any event happening on my calendar now"
           - "is a calendar event currently (in progress|underway)"
           - "calendar events happening now"
+          - "am i free right now"
+          - "am i in a meeting [right now]"
       - id: all_day_today
         trigger: conversation
         alias: "Today's all-day events"
@@ -873,6 +996,8 @@ automation:
           - "(what is|what's) scheduled for all day today"
           - "which calendar events are all day today"
           - "(all day|all-day) events today"
+          - "do i have any all day events today"
+          - "what's on my calendar all day [today]"
       - id: later_today
         trigger: conversation
         alias: "Events starting later today"
@@ -885,6 +1010,8 @@ automation:
           - "what is coming up on [my] calendar later today"
           - "which events are still to come today"
           - "remaining calendar events today"
+          - "what's left on my calendar [for today]"
+          - "what else have i got on today"
       - id: afternoon_agenda
         trigger: conversation
         alias: "This afternoon's agenda"
@@ -897,6 +1024,8 @@ automation:
           - "(give|read) me my afternoon schedule [today]"
           - "what do i have scheduled this afternoon"
           - "this afternoon's calendar"
+          - "what am i doing this afternoon"
+          - "what's on the agenda this afternoon"
       - id: evening_agenda
         trigger: conversation
         alias: "This evening's agenda"
@@ -909,6 +1038,8 @@ automation:
           - "(give|read) me my evening schedule [today]"
           - "what am i doing this evening"
           - "tonight's calendar"
+          - "what am i doing (this evening|tonight)"
+          - "what's on the agenda tonight"
       - id: next_workweek
         trigger: conversation
         alias: "Next Monday through Friday's agenda"
@@ -921,6 +1052,8 @@ automation:
           - "what do i have planned for the next workweek"
           - "give me [my] calendar events for next Monday through Friday"
           - "next workweek's calendar"
+          - "what's my schedule for next workweek"
+          - "what's on my calendar next Monday through Friday"
       - id: next_location
         trigger: conversation
         alias: "Location of the next event"
@@ -933,6 +1066,8 @@ automation:
           - "where is my next (appointment|meeting) being held"
           - "what address is listed for my next calendar event"
           - "next (appointment|event) location"
+          - "where do i need to be for my next (meeting|appointment)"
+          - "where's my next (appointment|event|meeting)"
       - id: next_countdown
         trigger: conversation
         alias: "Time until the next event"
@@ -945,6 +1080,68 @@ automation:
           - "how many minutes until my next (event|appointment)"
           - "how far away in time is my next event"
           - "time until my next calendar event"
+          - "how long have i got until my next (appointment|event|meeting)"
+          - "how soon does my next meeting start"
+      - id: morning_agenda
+        trigger: conversation
+        alias: "Calendar for this morning"
+        command:
+          - "what's on my calendar this morning"
+          - "what am I doing this morning"
+          - "read my schedule for this morning"
+          - "(what is|what's) on (the agenda|my schedule) this morning"
+          - "(do i have|have i got) anything [planned] this morning"
+          - "(list|read) my (events|appointments) [for] this morning"
+          - "(tell|show) me my calendar [for] this morning"
+          - "(calendar|agenda) [for] this morning"
+      - id: tomorrow_morning
+        trigger: conversation
+        alias: "Calendar for tomorrow morning"
+        command:
+          - "what's on my calendar tomorrow morning"
+          - "what am I doing tomorrow morning"
+          - "read my schedule for tomorrow morning"
+          - "(what is|what's) on (the agenda|my schedule) tomorrow morning"
+          - "(do i have|have i got) anything [planned] tomorrow morning"
+          - "(list|read) my (events|appointments) [for] tomorrow morning"
+          - "(tell|show) me my calendar [for] tomorrow morning"
+          - "(calendar|agenda) [for] tomorrow morning"
+      - id: tomorrow_afternoon
+        trigger: conversation
+        alias: "Calendar for tomorrow afternoon"
+        command:
+          - "what's on my calendar tomorrow afternoon"
+          - "what am I doing tomorrow afternoon"
+          - "read my schedule for tomorrow afternoon"
+          - "(what is|what's) on (the agenda|my schedule) tomorrow afternoon"
+          - "(do i have|have i got) anything [planned] tomorrow afternoon"
+          - "(list|read) my (events|appointments) [for] tomorrow afternoon"
+          - "(tell|show) me my calendar [for] tomorrow afternoon"
+          - "(calendar|agenda) [for] tomorrow afternoon"
+      - id: day_after_tomorrow
+        trigger: conversation
+        alias: "Calendar for the day after tomorrow"
+        command:
+          - "what's on my calendar the day after tomorrow"
+          - "what am I doing the day after tomorrow"
+          - "read my schedule for the day after tomorrow"
+          - "(what is|what's) on (the agenda|my schedule) the day after tomorrow"
+          - "(do i have|have i got) anything [planned] the day after tomorrow"
+          - "(list|read) my (events|appointments) [for] the day after tomorrow"
+          - "(tell|show) me my calendar [for] the day after tomorrow"
+          - "(calendar|agenda) [for] the day after tomorrow"
+      - id: last_today
+        trigger: conversation
+        alias: "Last calendar event today"
+        command:
+          - "what's my last event today"
+          - "when is my last appointment today"
+          - "what's last on my calendar today"
+          - "(what is|what's) my (last|final) (meeting|appointment) today"
+          - "(tell|show) me my last event [for] today"
+          - "when's my last meeting today"
+          - "what time is my last event today"
+          - "last calendar event today"
     actions:
       - if: "{{ not has_value(calendar_entity) }}"
         then:
@@ -960,7 +1157,11 @@ automation:
           monday_offset: "{{ 7 - now().weekday() }}"
           agenda_start: >-
             {% set midnight = as_local(as_datetime(today)) %}
-            {% if request in ['tomorrow_agenda', 'first_tomorrow', 'tomorrow_busy'] %}
+            {% if request == 'day_after_tomorrow' %}
+              {{ midnight + timedelta(days=2) }}
+            {% elif request == 'tomorrow_afternoon' %}
+              {{ midnight + timedelta(days=1, hours=12) }}
+            {% elif request in ['tomorrow_agenda', 'first_tomorrow', 'tomorrow_busy', 'tomorrow_morning'] %}
               {{ midnight + timedelta(days=1) }}
             {% elif request == 'weekend_agenda' %}
               {{ midnight + timedelta(days=saturday_offset) }}
@@ -977,7 +1178,15 @@ automation:
             {% endif %}
           agenda_end: >-
             {% set midnight = as_local(as_datetime(today)) %}
-            {% if request in ['tomorrow_agenda', 'first_tomorrow', 'tomorrow_busy'] %}
+            {% if request == 'morning_agenda' %}
+              {{ midnight + timedelta(hours=12) }}
+            {% elif request == 'tomorrow_morning' %}
+              {{ midnight + timedelta(days=1, hours=12) }}
+            {% elif request == 'tomorrow_afternoon' %}
+              {{ midnight + timedelta(days=1, hours=18) }}
+            {% elif request == 'day_after_tomorrow' %}
+              {{ midnight + timedelta(days=3) }}
+            {% elif request in ['tomorrow_agenda', 'first_tomorrow', 'tomorrow_busy'] %}
               {{ midnight + timedelta(days=2) }}
             {% elif request == 'weekend_agenda' %}
               {{ midnight + timedelta(days=saturday_offset + 2) }}
@@ -1070,6 +1279,8 @@ automation:
               {% else %}
                 Your next event is {{ sorted_events[0].text }}.
               {% endif %}
+            {% elif request == 'last_today' %}
+              {% if count %}Your last event today is {{ sorted_events[-1].text }}.{% else %}Your calendar is clear today.{% endif %}
             {% elif request == 'first_tomorrow' %}
               {% if count %}Your first event tomorrow is {{ sorted_events[0].text }}.{% else %}Your calendar is clear tomorrow.{% endif %}
             {% elif request == 'now_event' %}
@@ -1077,6 +1288,8 @@ automation:
             {% else %}
               {% set period = {
                 'today_agenda': 'today', 'tomorrow_agenda': 'tomorrow',
+                'morning_agenda': 'this morning', 'tomorrow_morning': 'tomorrow morning',
+                'tomorrow_afternoon': 'tomorrow afternoon', 'day_after_tomorrow': 'the day after tomorrow',
                 'seven_day_agenda': 'over the next seven days, including today',
                 'weekend_agenda': 'this weekend', 'all_day_today': 'all day today',
                 'later_today': 'later today', 'afternoon_agenda': 'this afternoon',
@@ -1100,6 +1313,8 @@ automation:
         trigger: conversation
         alias: "Spell a word or name"
         command:
+          - "how do you spell [out] the (word|name) {word}"
+          - "walk me through the spelling of {word}"
           - "spell [out] the (word|name) {word} [for me]"
           - "(tell|show) me how to spell {word}"
           - "what are the letters in [the (word|name)] {word}"
@@ -1126,6 +1341,8 @@ automation:
           - "in the NATO alphabet how do you spell {word}"
           - "NATO spell {word}"
           - "NATO spelling of {word}"
+          - "use the phonetic alphabet for {word}"
+          - "give me {word} in the NATO alphabet"
       - id: letter_count
         trigger: conversation
         alias: "Count the letters in a word"
@@ -1138,6 +1355,8 @@ automation:
           - "count the letters in {word}"
           - "what is the letter count of {word}"
           - "letter count for {word}"
+          - "how many letters does {word} have"
+          - "how many letters in {word}"
     actions:
       - set_conversation_response: >-
           {% set word = trigger.slots.word | trim %}
@@ -1179,6 +1398,8 @@ automation:
           - "what does {word} mean"
           - "give me the definition of {word}"
           - "dictionary definition of {word}"
+          - "(what is|what's) the meaning of {word}"
+          - "(what is|what's) the definition of {word}"
       - id: parts_of_speech
         trigger: conversation
         alias: "Find a word's parts of speech"
@@ -1191,6 +1412,8 @@ automation:
           - "give me the parts of speech for {word}"
           - "how is {word} classified in the dictionary"
           - "part of speech for {word}"
+          - "what kind of word is {word}"
+          - "which part of speech is {word}"
       - id: synonyms
         trigger: conversation
         alias: "Find synonyms"
@@ -1203,6 +1426,8 @@ automation:
           - "give me a synonym for {word}"
           - "what is another word for {word}"
           - "synonyms for {word}"
+          - "what else can i say instead of {word}"
+          - "what's another way to say {word}"
       - id: antonyms
         trigger: conversation
         alias: "Find antonyms"
@@ -1215,6 +1440,8 @@ automation:
           - "give me an antonym for {word}"
           - "what is the opposite of {word}"
           - "antonyms for {word}"
+          - "what's the opposite of {word}"
+          - "what word means the opposite of {word}"
       - id: example
         trigger: conversation
         alias: "Hear a word in a sentence"
@@ -1227,6 +1454,8 @@ automation:
           - "give me an example sentence for {word}"
           - "give me an example of how to use {word}"
           - "example sentence with {word}"
+          - "how would you use {word} in a sentence"
+          - "give me a sentence with {word}"
       - id: exists
         trigger: conversation
         alias: "Check whether a word is in the dictionary"
@@ -1239,6 +1468,8 @@ automation:
           - "does the dictionary have {word}"
           - "check if {word} is in the dictionary"
           - "dictionary check for {word}"
+          - "is {word} an actual word"
+          - "would i find {word} in the dictionary"
       - id: meanings
         trigger: conversation
         alias: "Hear up to three meanings of a word"
@@ -1251,6 +1482,8 @@ automation:
           - "list the dictionary meanings of {word}"
           - "give me several definitions of {word}"
           - "dictionary meanings of {word}"
+          - "give me a few meanings of {word}"
+          - "what are some other meanings of {word}"
     actions:
       - variables:
           word: "{{ trigger.slots.word | trim }}"
@@ -1325,6 +1558,8 @@ automation:
           - "Wikipedia summary for {topic}"
           - "what does Wikipedia say about {topic}"
           - "Wikipedia lookup for {topic}"
+          - "(search|check) Wikipedia for {topic}"
+          - "tell me about {topic} using Wikipedia"
       - id: title
         trigger: conversation
         alias: "Identify the best matching Wikipedia article"
@@ -1337,6 +1572,8 @@ automation:
           - "which Wikipedia article matches {topic}"
           - "what is the Wikipedia article called for {topic}"
           - "Wikipedia title for {topic}"
+          - "what's the Wikipedia article title for {topic}"
+          - "which page on Wikipedia covers {topic}"
       - id: link
         trigger: conversation
         alias: "Get the Wikipedia article link"
@@ -1349,6 +1586,8 @@ automation:
           - "what's the Wikipedia URL for {topic}"
           - "get the Wikipedia article link for {topic}"
           - "Wikipedia link for {topic}"
+          - "get me the Wikipedia link for {topic}"
+          - "what's the Wikipedia link for {topic}"
     actions:
       - variables:
           topic: "{{ trigger.slots.topic | trim }}"
@@ -1396,6 +1635,8 @@ automation:
           - "what calendar date will it be tomorrow"
           - "what's the day and date tomorrow"
           - "tomorrow's date"
+          - "what's tomorrow's date"
+          - "what day will it be tomorrow"
       - id: yesterday
         trigger: conversation
         alias: "Yesterday's date"
@@ -1408,6 +1649,8 @@ automation:
           - "what calendar date was yesterday"
           - "what's the day and date from yesterday"
           - "yesterday's date"
+          - "what day was yesterday"
+          - "what was yesterday's date"
       - id: week_number
         trigger: conversation
         alias: "ISO week number"
@@ -1420,6 +1663,8 @@ automation:
           - "(what is|what's) the week number today"
           - "what is this week's number"
           - "current ISO week number"
+          - "what week are we in"
+          - "which week of the year is this"
       - id: remaining_month
         trigger: conversation
         alias: "Days left after today in this month"
@@ -1432,6 +1677,8 @@ automation:
           - "count the days remaining in this month"
           - "how many days remain before the month ends"
           - "days left this month"
+          - "how many days are left this month"
+          - "how many days before this month is over"
       - id: until_midnight
         trigger: conversation
         alias: "Time until midnight"
@@ -1444,6 +1691,8 @@ automation:
           - "how many minutes until midnight"
           - "what's the countdown to midnight"
           - "time until midnight"
+          - "how long till midnight"
+          - "how much longer until the day is over"
       - id: day_of_year
         trigger: conversation
         alias: "Day number within the year"
@@ -1456,6 +1705,8 @@ automation:
           - "which numbered day of the year is today"
           - "what is the ordinal date [today]"
           - "today's day number"
+          - "what day of the year is this"
+          - "how far into the year are we in days"
       - id: one_week_from_today
         trigger: conversation
         alias: "Date one week from today"
@@ -1468,6 +1719,8 @@ automation:
           - "what day and date will it be one week from now"
           - "(what is|what's) the calendar date a week from now"
           - "date in (seven|7) days"
+          - "what's the date a week from today"
+          - "what date is it a week from now"
       - id: next_monday
         trigger: conversation
         alias: "Date of the next Monday"
@@ -1480,6 +1733,8 @@ automation:
           - "what day of the month is next Monday"
           - "on what date does the next Monday fall"
           - "date of next Monday"
+          - "what's next Monday's date"
+          - "what date does next Monday fall on"
       - id: month_end
         trigger: conversation
         alias: "Date of the last day of this month"
@@ -1492,6 +1747,8 @@ automation:
           - "which date is the final day of the month"
           - "what day and date does this month end on"
           - "last date of this month"
+          - "what day does the month end on"
+          - "when does this month finish"
       - id: until_weekend
         trigger: conversation
         alias: "Days until the weekend"
@@ -1504,6 +1761,68 @@ automation:
           - "how many days until Saturday starts the weekend"
           - "count down the days to the weekend"
           - "days until the weekend"
+          - "how many days till the weekend"
+          - "how long before the weekend gets here"
+      - id: weeks_ahead
+        trigger: conversation
+        alias: "Date weeks from now"
+        command:
+          - "what date is it in {1..52:weeks} week[s]"
+          - "what day is {1..52:weeks} weeks from today"
+          - "date in {1..52:weeks} weeks"
+          - "what date will it be in {1..52:weeks} week[s]"
+          - "what date is {1..52:weeks} week[s] from (now|today)"
+          - "(tell|give) me the date in {1..52:weeks} week[s]"
+          - "what's the date {1..52:weeks} week[s] from today"
+          - "what day will it be in {1..52:weeks} week[s]"
+      - id: days_ago
+        trigger: conversation
+        alias: "Date a number of days ago"
+        command:
+          - "what date was it {1..365:days} day[s] ago"
+          - "what day was {1..365:days} days ago"
+          - "date {1..365:days} days ago"
+          - "what was the date {1..365:days} day[s] ago"
+          - "(tell|give) me the date {1..365:days} day[s] ago"
+          - "what date was {1..365:days} day[s] before today"
+          - "what day was it {1..365:days} day[s] ago"
+          - "go back {1..365:days} day[s] from today"
+      - id: minutes_ahead
+        trigger: conversation
+        alias: "Clock time after a delay"
+        command:
+          - "what time will it be in {1..1440:minutes} minute[s]"
+          - "what time is {1..1440:minutes} minutes from now"
+          - "time in {1..1440:minutes} minutes"
+          - "what time is it in {1..1440:minutes} minute[s]"
+          - "(tell|give) me the time {1..1440:minutes} minute[s] from now"
+          - "what time will it be {1..1440:minutes} minute[s] from now"
+          - "what's the time in {1..1440:minutes} minute[s]"
+          - "what time will it be after {1..1440:minutes} minute[s]"
+      - id: new_year
+        trigger: conversation
+        alias: "Days until New Year's Day"
+        command:
+          - "how many days until New Year's Day"
+          - "how long until next year"
+          - "days until the new year"
+          - "how many days (until|till) (New Year's|January first|next year)"
+          - "how (long|many days) until the new year"
+          - "how far away is New Year's Day"
+          - "count down the days until January first"
+          - "new year countdown"
+      - id: month_length
+        trigger: conversation
+        alias: "Number of days in this month"
+        command:
+          - "how many days are in this month"
+          - "how long is this month"
+          - "how many days does this month have"
+          - "how many days are there in the current month"
+          - "(tell|give) me the number of days in this month"
+          - "how many days in this month"
+          - "how long is the current month in days"
+          - "days in this month"
     actions:
       - set_conversation_response: >-
           {% set today = now().date() %}
@@ -1513,9 +1832,21 @@ automation:
             Yesterday was {{ (today - timedelta(days=1)).strftime('%A, %B %-d, %Y') }}.
           {% elif trigger.id == 'week_number' %}
             It's week {{ today.isocalendar()[1] }} of {{ today.isocalendar()[0] }} on the ISO calendar.
-          {% elif trigger.id in ['remaining_month', 'month_end'] %}
+          {% elif trigger.id == 'weeks_ahead' %}
+            That will be {{ (today + timedelta(weeks=trigger.slots.weeks)).strftime('%A, %B %-d, %Y') }}.
+          {% elif trigger.id == 'days_ago' %}
+            That was {{ (today - timedelta(days=trigger.slots.days)).strftime('%A, %B %-d, %Y') }}.
+          {% elif trigger.id == 'minutes_ahead' %}
+            {% set target = as_local(utcnow() + timedelta(minutes=trigger.slots.minutes)) %}
+            It will be {{ target.strftime('%-I:%M %p') }}{{ ' tomorrow' if target.date() != today else '' }}.
+          {% elif trigger.id == 'new_year' %}
+            {% set days = (today.replace(year=today.year + 1, month=1, day=1) - today).days %}
+            New Year's Day is in {{ days }} {{ 'day' if days == 1 else 'days' }}.
+          {% elif trigger.id in ['remaining_month', 'month_end', 'month_length'] %}
             {% set month_end = (today.replace(day=1) + timedelta(days=32)).replace(day=1) - timedelta(days=1) %}
-            {% if trigger.id == 'month_end' %}
+            {% if trigger.id == 'month_length' %}
+              {{ today.strftime('%B') }} has {{ month_end.day }} days.
+            {% elif trigger.id == 'month_end' %}
               The last day of this month is {{ month_end.strftime('%A, %B %-d') }}.
             {% else %}
               {% set remaining = (month_end - today).days %}
@@ -1560,6 +1891,8 @@ automation:
           - "(read|list) the things i need to buy"
           - "what do i have left to pick up from my shopping list"
           - "[my] shopping list"
+          - "what's left on my (grocery|shopping) list"
+          - "read [out] my grocery list"
       - id: count
         trigger: conversation
         alias: "Count unchecked shopping items"
@@ -1572,10 +1905,14 @@ automation:
           - "how many things are left on my shopping list"
           - "what's the total number of open items on my shopping list"
           - "shopping list count"
+          - "how many things do i need to pick up"
+          - "how many items are on my grocery list"
       - id: task_add
         trigger: conversation
         alias: "Add a task to the to-do list"
         command:
+          - "(create|make) a (to do|to-do|todo) [item] (for|called) {item}"
+          - "(write|note) {item} down on my (task|to do|to-do|todo) list"
           - "(add|put) {item} on (the|my) (to do|to-do|todo|task) list"
           - "add {item} to (the|my) task list"
           - "add {item} to the (to do|to-do|todo) list"
@@ -1596,6 +1933,8 @@ automation:
           - "(list|read) my (open|unfinished) tasks"
           - "what do i have left on my (to do|to-do|todo) list"
           - "[my] task list"
+          - "what do i still need to do"
+          - "run through my (task|to do|to-do|todo) list"
       - id: task_count
         trigger: conversation
         alias: "Count the open tasks on the to-do list"
@@ -1608,6 +1947,8 @@ automation:
           - "how many (open|unfinished) tasks do i have"
           - "what's the count of open tasks on my task list"
           - "open task count"
+          - "how many tasks are left [to do]"
+          - "how many things are left on my (task|to do|to-do|todo) list"
       - id: task_complete
         trigger: conversation
         alias: "Check off a to-do task"
@@ -1620,6 +1961,68 @@ automation:
           - "complete the task {item}"
           - "mark {item} done on my task list"
           - "complete task {item}"
+          - "(tick|cross) {item} off my (task|to do|to-do|todo) list"
+          - "mark {item} (done|complete) on my (to do|to-do|todo) list"
+      - id: contains
+        trigger: conversation
+        alias: "Check for an open item on the shopping list"
+        command:
+          - "is {item} already on (my|the) (shopping|grocery) list"
+          - "is {item} on (the|my) (shopping|grocery) list"
+          - "do I have {item} on the shopping list"
+          - "check my shopping list for {item}"
+          - "(have i got|do i have) {item} on my (shopping|grocery) list"
+          - "(look|search) for {item} on my (shopping|grocery) list"
+          - "(check|search) (my|the) (shopping|grocery) list for {item}"
+          - "(tell me|check) if {item} is on my (shopping|grocery) list"
+      - id: task_contains
+        trigger: conversation
+        alias: "Check for an open item on the to-do list"
+        command:
+          - "is {item} already on (my|the) (to-do|to do|todo|task) list"
+          - "is {item} on (the|my) (to-do|to do|todo|task) list"
+          - "do I have {item} on the to-do list"
+          - "check my to-do list for {item}"
+          - "(have i got|do i have) {item} on my (to-do|to do|todo|task) list"
+          - "(look|search) for {item} on my (to-do|to do|todo|task) list"
+          - "(check|search) (my|the) (to-do|to do|todo|task) list for {item}"
+          - "(tell me|check) if {item} is on my (to-do|to do|todo|task) list"
+      - id: task_due_today
+        trigger: conversation
+        alias: "Tasks due today"
+        command:
+          - "what tasks are due today"
+          - "what's due today"
+          - "read my tasks due today"
+          - "what do i have due today"
+          - "(are there|do i have) any tasks due today"
+          - "(what is|what's) due on my (task|to-do|to do) list today"
+          - "(show|tell) me what's due today"
+          - "tasks due today"
+      - id: task_due_tomorrow
+        trigger: conversation
+        alias: "Tasks due tomorrow"
+        command:
+          - "what tasks are due tomorrow"
+          - "what's due tomorrow"
+          - "read my tasks due tomorrow"
+          - "what do i have due tomorrow"
+          - "(are there|do i have) any tasks due tomorrow"
+          - "(what is|what's) due on my (task|to-do|to do) list tomorrow"
+          - "(show|tell) me what's due tomorrow"
+          - "tasks due tomorrow"
+      - id: task_overdue
+        trigger: conversation
+        alias: "Overdue tasks"
+        command:
+          - "what tasks are overdue"
+          - "what's past due"
+          - "read my overdue tasks"
+          - "(what is|what's) overdue"
+          - "(do i have|are there) any overdue tasks"
+          - "which tasks are (late|past due)"
+          - "(list|show me) my overdue (tasks|to-dos)"
+          - "overdue tasks"
     actions:
       - variables:
           task_request: "{{ trigger.id.startswith('task_') }}"
@@ -1664,12 +2067,8 @@ automation:
           - stop: "List read failed"
       - variables:
           items: "{{ list_data.get('items', []) }}"
-      - if: "{{ trigger.id == 'task_complete' }}"
+      - if: "{{ trigger.id in ['contains', 'task_contains', 'task_complete'] }}"
         then:
-          - if: "{{ not (features | bitwise_and(4)) }}"
-            then:
-              - set_conversation_response: "This to-do list does not support checking off tasks."
-              - stop: "Checking off tasks is unavailable"
           - variables:
               matches: >-
                 {% set matches = namespace(items=[]) %}
@@ -1677,6 +2076,17 @@ automation:
                   {% set matches.items = matches.items + [item] %}
                 {% endfor %}
                 {{ matches.items }}
+          - if: "{{ trigger.id != 'task_complete' }}"
+            then:
+              - set_conversation_response: >-
+                  {% set name = 'to-do' if task_request else 'shopping' %}
+                  {% if matches %}Yes, {{ matches[0].summary }} is on your {{ name }} list.
+                  {% else %}I couldn't find {{ trigger.slots.item }} among the open items on your {{ name }} list.{% endif %}
+              - stop: "List checked"
+          - if: "{{ not (features | bitwise_and(4)) }}"
+            then:
+              - set_conversation_response: "This to-do list does not support checking off tasks."
+              - stop: "Checking off tasks is unavailable"
           - if: "{{ matches | length != 1 or not matches[0].get('uid') }}"
             then:
               - set_conversation_response: >-
@@ -1696,7 +2106,32 @@ automation:
           - stop: "Task completed"
       - set_conversation_response: >-
           {% set count = items | length %}
-          {% if task_request %}
+          {% if trigger.id in ['task_due_today', 'task_due_tomorrow', 'task_overdue'] %}
+            {% set current = now() %}
+            {% set today = current.date() %}
+            {% set period = {'task_due_today': 'due today', 'task_due_tomorrow': 'due tomorrow', 'task_overdue': 'overdue'}[trigger.id] %}
+            {% set selected = namespace(titles=[]) %}
+            {% for item in items if item.get('due') %}
+              {% set due = as_datetime(item.due, none) %}
+              {% if due is not none %}
+                {% set has_time = item.due | string | length > 10 %}
+                {% set date = as_local(due).date() if has_time else due.date() %}
+                {% set late = as_timestamp(due) < as_timestamp(current) if has_time else date < today %}
+                {% if (trigger.id == 'task_due_today' and date == today)
+                      or (trigger.id == 'task_due_tomorrow' and date == today + timedelta(days=1))
+                      or (trigger.id == 'task_overdue' and late) %}
+                  {% set selected.titles = selected.titles + [item.summary] %}
+                {% endif %}
+              {% endif %}
+            {% endfor %}
+            {% set total = selected.titles | length %}
+            {% if total %}
+              You have {{ total }} {{ 'task' if total == 1 else 'tasks' }} {{ period }}.
+              {{ selected.titles[:10] | join(', ') }}{{ ', and ' ~ (total - 10) ~ ' more' if total > 10 else '' }}.
+            {% else %}
+              You have no open tasks {{ period }}.
+            {% endif %}
+          {% elif task_request %}
             {% if not count %}
               Your to-do list has no open tasks.
             {% elif trigger.id == 'task_count' %}
@@ -1733,6 +2168,8 @@ automation:
           - "set a home timer for {1..1440:minutes} minute[s]"
           - "home timer for {1..1440:minutes} minute[s]"
           - "home countdown for {1..1440:minutes} minute[s]"
+          - "(set|give me) a {1..1440:minutes} minute home timer"
+          - "(run|start) [a] home countdown for {1..1440:minutes} minute[s]"
       - id: start_seconds
         trigger: conversation
         alias: "Start a home timer in seconds"
@@ -1745,6 +2182,8 @@ automation:
           - "set a home timer for {1..3600:seconds} second[s]"
           - "home timer for {1..3600:seconds} second[s]"
           - "home countdown for {1..3600:seconds} second[s]"
+          - "(set|give me) a {1..3600:seconds} second home timer"
+          - "(run|start) [a] home countdown for {1..3600:seconds} second[s]"
       - id: start_hours
         trigger: conversation
         alias: "Start a home timer in hours"
@@ -1757,6 +2196,8 @@ automation:
           - "set a home timer for {1..24:hours} hour[s]"
           - "home timer for {1..24:hours} hour[s]"
           - "home countdown for {1..24:hours} hour[s]"
+          - "(set|give me) a {1..24:hours} hour home timer"
+          - "(run|start) [a] home countdown for {1..24:hours} hour[s]"
       - id: status
         trigger: conversation
         alias: "Check the home timer"
@@ -1769,6 +2210,8 @@ automation:
           - "is (my|the) home timer [still] running"
           - "check (my|the) home (timer|countdown)"
           - "time left on [my] home timer"
+          - "how long is left on [my] home timer"
+          - "when will (my|the) home timer go off"
       - id: pause
         trigger: conversation
         alias: "Pause the home timer"
@@ -1781,6 +2224,8 @@ automation:
           - "hold (my|the) home timer"
           - "pause the timer at home"
           - "pause home countdown"
+          - "put [my] home timer on pause"
+          - "pause [my] home timer for now"
       - id: resume
         trigger: conversation
         alias: "Resume the home timer"
@@ -1793,6 +2238,8 @@ automation:
           - "unpause (my|the) home timer"
           - "continue the home timer countdown"
           - "resume home countdown"
+          - "get my home timer going again"
+          - "keep [my] home timer going"
       - id: cancel
         trigger: conversation
         alias: "Cancel the home timer"
@@ -1805,6 +2252,8 @@ automation:
           - "clear (my|the) home timer"
           - "turn off (my|the) home timer"
           - "cancel home countdown"
+          - "cancel home timer"
+          - "stop [my] home timer now"
     actions:
       - if: "{{ not timer_entity or not has_value(timer_entity) }}"
         then:
@@ -1884,6 +2333,8 @@ automation:
           - "what window sensors are showing open"
           - "check whether any monitored windows are open"
           - "open window sensors"
+          - "did i leave any windows open"
+          - "which windows are still open"
       - id: doors
         trigger: conversation
         alias: "Find open door and garage door sensors"
@@ -1896,6 +2347,8 @@ automation:
           - "what door sensors are showing open"
           - "check whether any monitored doors are open"
           - "open door sensors"
+          - "did i leave any doors open"
+          - "which doors are still open"
       - id: moisture
         trigger: conversation
         alias: "Read water leak sensors"
@@ -1908,6 +2361,8 @@ automation:
           - "are there any reports from my water leak sensors"
           - "check whether any leak sensors are reporting water"
           - "check leak sensors"
+          - "are there any water leaks"
+          - "is any leak sensor wet"
       - id: motion
         trigger: conversation
         alias: "Read current motion sensors"
@@ -1920,6 +2375,8 @@ automation:
           - "where are [my] motion sensors detecting movement"
           - "check whether any monitored motion sensors are active"
           - "check motion sensors"
+          - "is there any motion right now"
+          - "where is motion being detected"
       - id: batteries
         trigger: conversation
         alias: "Find sensors or devices reporting low batteries"
@@ -1932,6 +2389,8 @@ automation:
           - "which batteries need replacing"
           - "check my monitored devices for low batteries"
           - "low battery check"
+          - "are any batteries running low"
+          - "what needs a new battery"
       - id: offline
         trigger: conversation
         alias: "Find monitored sensors that stopped reporting"
@@ -1944,6 +2403,8 @@ automation:
           - "which monitored sensors have gone offline"
           - "check which monitored sensors aren't reporting"
           - "offline sensors check"
+          - "are any sensors down"
+          - "which sensors have stopped reporting"
       - id: sensor_reading
         trigger: conversation
         alias: "Read a monitored sensor by name"
@@ -1956,6 +2417,8 @@ automation:
           - "tell me the reading from {sensor}"
           - "what does the sensor named {sensor} report"
           - "sensor reading for {sensor}"
+          - "what is the sensor called {sensor} reading"
+          - "what does {sensor} currently read"
       - id: room_humidity
         trigger: conversation
         alias: "Read humidity sensors assigned to a room"
@@ -1968,6 +2431,8 @@ automation:
           - "how humid is it in {room}"
           - "read the humidity sensors in {room}"
           - "humidity in {room}"
+          - "what's the humidity in {room}"
+          - "check the humidity in {room}"
     actions:
       - set_conversation_response: >-
           {% macro reading(entity, name) -%}
@@ -2061,4 +2526,202 @@ automation:
             {% if 0 < result.missing < result.checked %}
               {{ result.missing }} {{ 'reading is' if result.missing == 1 else 'readings are' }} unavailable.
             {% endif %}
+          {% endif %}
+
+  - id: assist_voice_conversions
+    alias: "Assist voice commands · Conversions"
+    mode: parallel
+    triggers:
+      - id: fahrenheit
+        trigger: conversation
+        alias: "Fahrenheit to Celsius"
+        command:
+          - "convert {0..600:degrees} degrees Fahrenheit to Celsius"
+          - "what is {0..600:degrees} Fahrenheit in Celsius"
+          - "{0..600:degrees} Fahrenheit to Celsius"
+          - "(what is|what's) {0..600:degrees} degree[s] Fahrenheit in Celsius"
+          - "(convert|change) {0..600:degrees} Fahrenheit (to|into) Celsius"
+          - "{0..600:degrees} [degree[s]] Fahrenheit in Celsius"
+          - "how much is {0..600:degrees} [degrees] Fahrenheit in Celsius"
+          - "give me {0..600:degrees} [degrees] Fahrenheit in Celsius"
+      - id: celsius
+        trigger: conversation
+        alias: "Celsius to Fahrenheit"
+        command:
+          - "convert {0..600:degrees} degrees Celsius to Fahrenheit"
+          - "what is {0..600:degrees} Celsius in Fahrenheit"
+          - "{0..600:degrees} Celsius to Fahrenheit"
+          - "(what is|what's) {0..600:degrees} degree[s] Celsius in Fahrenheit"
+          - "(convert|change) {0..600:degrees} Celsius (to|into) Fahrenheit"
+          - "{0..600:degrees} [degree[s]] Celsius in Fahrenheit"
+          - "how much is {0..600:degrees} [degrees] Celsius in Fahrenheit"
+          - "give me {0..600:degrees} [degrees] Celsius in Fahrenheit"
+      - id: cups_tbsp
+        trigger: conversation
+        alias: "Cups to tablespoons"
+        command:
+          - "how many tablespoons are in {1..1000:amount} cup[s]"
+          - "convert {1..1000:amount} cup[s] to tablespoons"
+          - "{1..1000:amount} cup[s] in tablespoons"
+          - "how many tablespoons [are there] in {1..1000:amount} cup[s]"
+          - "{1..1000:amount} cup[s] to tablespoons"
+          - "what is {1..1000:amount} cup[s] in tablespoons"
+          - "(convert|change) {1..1000:amount} cup[s] into tablespoons"
+          - "how much is {1..1000:amount} cup[s] in tablespoons"
+          - "how many tablespoons [are] in a cup"
+          - "(what is|what's) a cup in tablespoons"
+      - id: tbsp_tsp
+        trigger: conversation
+        alias: "Tablespoons to teaspoons"
+        command:
+          - "how many teaspoons are in {1..1000:amount} tablespoon[s]"
+          - "convert {1..1000:amount} tablespoon[s] to teaspoons"
+          - "{1..1000:amount} tablespoon[s] in teaspoons"
+          - "how many teaspoons [are there] in {1..1000:amount} tablespoon[s]"
+          - "{1..1000:amount} tablespoon[s] to teaspoons"
+          - "what is {1..1000:amount} tablespoon[s] in teaspoons"
+          - "(convert|change) {1..1000:amount} tablespoon[s] into teaspoons"
+          - "how much is {1..1000:amount} tablespoon[s] in teaspoons"
+          - "how many teaspoons [are] in a tablespoon"
+          - "(what is|what's) a tablespoon in teaspoons"
+      - id: cups_oz
+        trigger: conversation
+        alias: "Cups to fluid ounces"
+        command:
+          - "how many fluid ounces are in {1..1000:amount} cup[s]"
+          - "convert {1..1000:amount} cup[s] to fluid ounces"
+          - "{1..1000:amount} cup[s] in fluid ounces"
+          - "how many fluid ounces [are there] in {1..1000:amount} cup[s]"
+          - "{1..1000:amount} cup[s] to fluid ounces"
+          - "what is {1..1000:amount} cup[s] in fluid ounces"
+          - "(convert|change) {1..1000:amount} cup[s] into fluid ounces"
+          - "how much is {1..1000:amount} cup[s] in fluid ounces"
+          - "how many fluid ounces [are] in a cup"
+          - "(what is|what's) a cup in fluid ounces"
+      - id: pounds
+        trigger: conversation
+        alias: "Pounds to kilograms"
+        command:
+          - "how many kilograms are in {1..1000:amount} pound[s]"
+          - "convert {1..1000:amount} pound[s] to kilograms"
+          - "{1..1000:amount} pound[s] in kilograms"
+          - "how many kilograms [are there] in {1..1000:amount} pound[s]"
+          - "{1..1000:amount} pound[s] to kilograms"
+          - "what is {1..1000:amount} pound[s] in kilograms"
+          - "(convert|change) {1..1000:amount} pound[s] into kilograms"
+          - "how much is {1..1000:amount} pound[s] in kilograms"
+          - "how many kilograms [are] in a pound"
+          - "(what is|what's) a pound in kilograms"
+      - id: miles
+        trigger: conversation
+        alias: "Miles to kilometers"
+        command:
+          - "how many kilometers are in {1..1000:amount} mile[s]"
+          - "convert {1..1000:amount} mile[s] to kilometers"
+          - "{1..1000:amount} mile[s] in kilometers"
+          - "how many kilometers [are there] in {1..1000:amount} mile[s]"
+          - "{1..1000:amount} mile[s] to kilometers"
+          - "what is {1..1000:amount} mile[s] in kilometers"
+          - "(convert|change) {1..1000:amount} mile[s] into kilometers"
+          - "how much is {1..1000:amount} mile[s] in kilometers"
+          - "how many kilometers [are] in a mile"
+          - "(what is|what's) a mile in kilometers"
+      - id: quarter
+        trigger: conversation
+        alias: "A quarter cup in tablespoons"
+        command:
+          - "how many tablespoons are in a quarter cup"
+          - "convert a quarter cup to tablespoons"
+          - "a quarter cup in tablespoons"
+          - "how many tablespoons [are] in (a quarter cup|one quarter cup|a quarter of a cup|1/4 cup)"
+          - "(convert|change) (a quarter cup|one quarter cup|a quarter of a cup|1/4 cup) (to|into) tablespoons"
+          - "(a quarter cup|one quarter cup|a quarter of a cup|1/4 cup) (in|to) tablespoons"
+          - "what's (a quarter cup|one quarter cup|a quarter of a cup|1/4 cup) in tablespoons"
+          - "how many tablespoons make (a quarter cup|one quarter cup|a quarter of a cup|1/4 cup)"
+      - id: half
+        trigger: conversation
+        alias: "Half a cup in tablespoons"
+        command:
+          - "how many tablespoons are in half a cup"
+          - "convert half a cup to tablespoons"
+          - "half a cup in tablespoons"
+          - "how many tablespoons [are] in (half a cup|a half cup|one half cup|1/2 cup)"
+          - "(convert|change) (half a cup|a half cup|one half cup|1/2 cup) (to|into) tablespoons"
+          - "(half a cup|a half cup|one half cup|1/2 cup) (in|to) tablespoons"
+          - "what's (half a cup|a half cup|one half cup|1/2 cup) in tablespoons"
+          - "how many tablespoons make (half a cup|a half cup|one half cup|1/2 cup)"
+      - id: three_quarters
+        trigger: conversation
+        alias: "Three quarters of a cup in tablespoons"
+        command:
+          - "how many tablespoons are in three quarters of a cup"
+          - "convert three quarters of a cup to tablespoons"
+          - "three quarters of a cup in tablespoons"
+          - "how many tablespoons [are] in (three quarters of a cup|three quarter cup|three fourths of a cup|3/4 cup)"
+          - "(convert|change) (three quarters of a cup|three quarter cup|three fourths of a cup|3/4 cup) (to|into) tablespoons"
+          - "(three quarters of a cup|three quarter cup|three fourths of a cup|3/4 cup) (in|to) tablespoons"
+          - "what's (three quarters of a cup|three quarter cup|three fourths of a cup|3/4 cup) in tablespoons"
+          - "how many tablespoons make (three quarters of a cup|three quarter cup|three fourths of a cup|3/4 cup)"
+    actions:
+      - set_conversation_response: >-
+          {% set request = trigger.id %}
+          {% if request == 'fahrenheit' %}
+            {{ trigger.slots.degrees }} degrees Fahrenheit is {{ ((trigger.slots.degrees - 32) * 5 / 9) | round(1) }} degrees Celsius.
+          {% elif request == 'celsius' %}
+            {{ trigger.slots.degrees }} degrees Celsius is {{ (trigger.slots.degrees * 9 / 5 + 32) | round(1) }} degrees Fahrenheit.
+          {% elif request == 'quarter' %}
+            A quarter cup is 4 tablespoons.
+          {% elif request == 'half' %}
+            Half a cup is 8 tablespoons.
+          {% elif request == 'three_quarters' %}
+            Three quarters of a cup is 12 tablespoons.
+          {% else %}
+            {% set amount = trigger.slots.amount | default(1) %}
+            {% set unit, factor, target = {
+              'cups_tbsp': ('cup', 16, 'tablespoons'),
+              'tbsp_tsp': ('tablespoon', 3, 'teaspoons'),
+              'cups_oz': ('cup', 8, 'fluid ounces'),
+              'pounds': ('pound', 0.45359237, 'kilograms'),
+              'miles': ('mile', 1.609344, 'kilometers')
+            }[request] %}
+            {{ amount }} {{ unit }}{{ 's' if amount != 1 else '' }}
+            {{ 'is' if amount == 1 else 'are' }}
+            {% if request in ['pounds', 'miles'] %}about {{ (amount * factor) | round(2) }}{% else %}{{ amount * factor }}{% endif %}
+            {{ target }}.
+          {% endif %}
+
+  - id: assist_voice_decisions
+    alias: "Assist voice commands · Decisions"
+    mode: parallel
+    triggers:
+      - id: coin
+        trigger: conversation
+        alias: "Flip a coin"
+        command:
+          - "flip a coin"
+          - "heads or tails"
+          - "toss a coin"
+          - "(flip|toss) [me] a coin"
+          - "do a coin (toss|flip)"
+          - "choose heads or tails"
+          - "coin (toss|flip)"
+          - "pick (heads or tails|tails or heads)"
+      - id: die
+        trigger: conversation
+        alias: "Roll one six-sided die"
+        command:
+          - "roll a die"
+          - "roll one die"
+          - "roll a six sided die"
+          - "roll (a|one) (six sided|six-sided|6 sided|6-sided) die"
+          - "throw a die"
+          - "roll [me] a d6"
+          - "give me a dice roll"
+          - "give me a number from one to six"
+    actions:
+      - set_conversation_response: >-
+          {% if trigger.id == 'coin' %}
+            {{ ['Heads', 'Tails'] | random }}.
+          {% else %}
+            You rolled a {{ range(1, 7) | random }}.
           {% endif %}

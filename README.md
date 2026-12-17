@@ -1,6 +1,6 @@
 # Assist Voice Commands
 
-Add 101 ready-to-use English voice requests to Home Assistant Assist, then add your own from the integration page. The catalog below also includes 40 built-in requests, for 141 requests with three examples each.
+Add 129 ready-to-use English voice requests to Home Assistant Assist, then add your own from the integration page. The catalog below also includes 40 built-in requests, for 169 requests with three examples each.
 
 The bundled requests accept more wording than the examples below. Try asking in your own words or adding “please,” “could you please,” or “would you.” For example, “Could you please show me what's on my calendar today?” and “Look up the definition of resilient for me” both work.
 
@@ -10,10 +10,10 @@ For more ideas, see the [450-command catalog](VOICE_COMMAND_IDEAS.md) or copy ph
 
 ### Install from a ZIP
 
-Extract `assist-voice-commands-1.2.0.zip` into the Home Assistant configuration folder, the folder containing `configuration.yaml`. The archive puts the integration in `custom_components/assist_voice_commands`. In the Home Assistant terminal, run this command from the directory containing the ZIP.
+Extract `assist-voice-commands-1.3.0.zip` into the Home Assistant configuration folder, the folder containing `configuration.yaml`. The archive puts the integration in `custom_components/assist_voice_commands`. In the Home Assistant terminal, run this command from the directory containing the ZIP.
 
 ```bash
-unzip assist-voice-commands-1.2.0.zip -d /config
+unzip assist-voice-commands-1.3.0.zip -d /config
 ```
 
 Restart Home Assistant. Open **Settings → Devices & services → Add integration**, search for **Assist Voice Commands**, and select the entities you want to use. You can change these later using **Reconfigure**. The integration uses the standard Home Assistant Assist pipeline. [Custom integration installation](https://www.home-assistant.io/integrations/marketplace/)
@@ -58,9 +58,9 @@ If you already installed an earlier version, update the same package file and ca
 3. Update `calendar_entity: calendar.home` in the package to the calendar you want Assist to read. The package uses `weather.forecast_home` when available, otherwise the first available weather entity. In a home with multiple weather providers, set `weather_entity` at the top of the package to the exact entity ID you want. If your shopping list uses a different entity, update `shopping_entity: todo.shopping_list`. Set `todo_entity` for to-do commands and `timer_entity` for home timer commands. Entity IDs are visible under **Developer tools → States**.
 4. Run **Developer tools → YAML → Check configuration**, then restart Home Assistant. Open English Assist and type “what time is sunset”, “define resilient”, or “what's on my calendar tomorrow” to try it. [Home Assistant developer tools](https://www.home-assistant.io/docs/tools/dev-tools/)
 
-### Updating through HA-MCP
+### Optional HA-MCP updates for the original YAML package
 
-For an existing package installation, use the community HA-MCP project's file or package YAML tools if they are enabled on your server. Keep the existing entity IDs when you update the package. The HA-MCP connection URL is available in the integration's **Configure** screen or the app logs. [HA-MCP connection guide](https://github.com/homeassistant-ai/ha-mcp/blob/master/docs/in-process-server.md) · [HA-MCP file and YAML tools](https://github.com/homeassistant-ai/ha-mcp/blob/master/docs/FAQ.md#custom-component-ha_mcp_tools)
+Marketplace installations run and update directly through Home Assistant. If you already use HA-MCP to manage the original YAML package, you can use its file tools to update the package while keeping your entity IDs. [HA-MCP file and YAML tools](https://github.com/homeassistant-ai/ha-mcp/blob/master/docs/FAQ.md#custom-component-ha_mcp_tools)
 
 ### What the requests use
 
@@ -317,3 +317,66 @@ For an existing package installation, use the community HA-MCP project's file or
 | 139 | Pause the home timer | `pause my home timer`<br>`pause the home timer`<br>`pause home timer` |
 | 140 | Resume the home timer | `resume my home timer`<br>`resume the home timer`<br>`continue my home timer` |
 | 141 | Cancel the home timer | `cancel my home timer`<br>`cancel the home timer`<br>`stop my home timer` |
+
+## More everyday requests
+
+### Rain and calendar planning
+
+The rain request finds the first upcoming hourly forecast marked as rain or thunderstorms with rain. Calendar mornings run from midnight to noon, and afternoons run from noon to 6 p.m.
+
+| # | Request | Three ways to ask |
+| ---: | --- | --- |
+| 142 | Next rainy hour in the forecast | `when will it rain next`<br>`what time is it going to rain`<br>`when should I expect rain` |
+| 143 | Calendar for this morning | `what's on my calendar this morning`<br>`what am I doing this morning`<br>`read my schedule for this morning` |
+| 144 | Calendar for tomorrow morning | `what's on my calendar tomorrow morning`<br>`what am I doing tomorrow morning`<br>`read my schedule for tomorrow morning` |
+| 145 | Calendar for tomorrow afternoon | `what's on my calendar tomorrow afternoon`<br>`what am I doing tomorrow afternoon`<br>`read my schedule for tomorrow afternoon` |
+| 146 | Calendar for the day after tomorrow | `what's on my calendar the day after tomorrow`<br>`what am I doing the day after tomorrow`<br>`read my schedule for the day after tomorrow` |
+| 147 | Last calendar event today | `what's my last event today`<br>`when is my last appointment today`<br>`what's last on my calendar today` |
+
+### Shopping and task deadlines
+
+List checks match the full name of an open item, ignoring capitalization. Deadline requests use each open task’s due date in your Home Assistant time zone. Tasks with a due time become overdue at that time. Tasks with only a date become overdue the following day.
+
+| # | Request | Three ways to ask |
+| ---: | --- | --- |
+| 148 | Check for an open item on the shopping list | `is milk on my shopping list`<br>`do I have milk on the shopping list`<br>`check my shopping list for milk` |
+| 149 | Check for an open item on the to-do list | `is buy batteries on my to-do list`<br>`do I have buy batteries on the to-do list`<br>`check my to-do list for buy batteries` |
+| 150 | Tasks due today | `what tasks are due today`<br>`what's due today`<br>`read my tasks due today` |
+| 151 | Tasks due tomorrow | `what tasks are due tomorrow`<br>`what's due tomorrow`<br>`read my tasks due tomorrow` |
+| 152 | Overdue tasks | `what tasks are overdue`<br>`what's past due`<br>`read my overdue tasks` |
+
+### Dates and time calculations
+
+Ask about 1 to 52 weeks ahead, 1 to 365 days ago, or 1 to 1,440 minutes from now.
+
+| # | Request | Three ways to ask |
+| ---: | --- | --- |
+| 153 | Date weeks from now | `what date is it in two weeks`<br>`what day is two weeks from today`<br>`date in two weeks` |
+| 154 | Date a number of days ago | `what date was it ten days ago`<br>`what day was ten days ago`<br>`date ten days ago` |
+| 155 | Clock time after a delay | `what time will it be in twenty minutes`<br>`what time is twenty minutes from now`<br>`time in twenty minutes` |
+| 156 | Days until New Year's Day | `how many days until New Year's Day`<br>`how long until next year`<br>`days until the new year` |
+| 157 | Number of days in this month | `how many days are in this month`<br>`how long is this month`<br>`how many days does this month have` |
+
+### Cooking and unit conversions
+
+Cooking conversions use US customary measurements. Use whole numbers from 1 to 1,000 for amounts and 0 to 600 for temperatures. For cups, you can also ask about a quarter, half, or three quarters of a cup in tablespoons.
+
+| # | Request | Three ways to ask |
+| ---: | --- | --- |
+| 158 | Fahrenheit to Celsius | `convert 350 degrees Fahrenheit to Celsius`<br>`what is 350 Fahrenheit in Celsius`<br>`350 Fahrenheit to Celsius` |
+| 159 | Celsius to Fahrenheit | `convert 20 degrees Celsius to Fahrenheit`<br>`what is 20 Celsius in Fahrenheit`<br>`20 Celsius to Fahrenheit` |
+| 160 | Cups to tablespoons | `how many tablespoons are in two cups`<br>`convert two cups to tablespoons`<br>`two cups in tablespoons` |
+| 161 | Tablespoons to teaspoons | `how many teaspoons are in two tablespoons`<br>`convert two tablespoons to teaspoons`<br>`two tablespoons in teaspoons` |
+| 162 | Cups to fluid ounces | `how many fluid ounces are in two cups`<br>`convert two cups to fluid ounces`<br>`two cups in fluid ounces` |
+| 163 | Pounds to kilograms | `how many kilograms are in two pounds`<br>`convert two pounds to kilograms`<br>`two pounds in kilograms` |
+| 164 | Miles to kilometers | `how many kilometers are in two miles`<br>`convert two miles to kilometers`<br>`two miles in kilometers` |
+| 165 | A quarter cup in tablespoons | `how many tablespoons are in a quarter cup`<br>`convert a quarter cup to tablespoons`<br>`a quarter cup in tablespoons` |
+| 166 | Half a cup in tablespoons | `how many tablespoons are in half a cup`<br>`convert half a cup to tablespoons`<br>`half a cup in tablespoons` |
+| 167 | Three quarters of a cup in tablespoons | `how many tablespoons are in three quarters of a cup`<br>`convert three quarters of a cup to tablespoons`<br>`three quarters of a cup in tablespoons` |
+
+### Quick decisions
+
+| # | Request | Three ways to ask |
+| ---: | --- | --- |
+| 168 | Flip a coin | `flip a coin`<br>`heads or tails`<br>`toss a coin` |
+| 169 | Roll one six-sided die | `roll a die`<br>`roll one die`<br>`roll a six sided die` |
